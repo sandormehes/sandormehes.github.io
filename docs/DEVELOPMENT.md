@@ -53,9 +53,14 @@ existing GitHub CLI installation:
 
 ```sh
 gh auth login --hostname github.com --git-protocol https
-gh auth setup-git
+git config --local --replace-all credential.https://github.com.helper ''
+git config --local --add credential.https://github.com.helper '!gh auth git-credential'
 ```
 
+Run the local Git configuration commands from the checkout after cloning. They
+select the authenticated GitHub CLI for this repository without changing global
+credential settings; the empty helper resets inherited credential helpers for
+GitHub. This is also the configuration used on the first computer.
 Use GitHub's interactive authentication; keep credentials outside the repository.
 Verify `git config user.name` and `git config user.email` before committing.
 Set them locally if needed, using your own name and chosen GitHub email:
