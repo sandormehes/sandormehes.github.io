@@ -1,0 +1,49 @@
+# Operating system and editor files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local configuration, credentials, and Python artifacts
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+
+# Reserved local-only folders. Prefer the sibling sandormehes-private folder.
+/artwork/
+/mockups/
+/design/
+/drafts/
+/private/
+/.private/
+/local/
+
+# Editable artwork and design source files, wherever they are placed
+*.[pP][sS][dD]
+*.[pP][sS][bB]
+*.[aA][iI]
+*.[sS][kK][eE][tT][cC][hH]
+*.[fF][iI][gG]
+*.[xX][dD]
+*.[aA][fF][dD][eE][sS][iI][gG][nN]
+*.[aA][fF][pP][hH][oO][tT][oO]
+*.[pP][rR][oO][cC][rR][eE][aA][tT][eE]
+*.[kK][rR][aA]
+*.[bB][lL][eE][nN][dD]
+*.[iI][nN][dD][dD]
+
+# Optional local build output
+/.cache/
+/.sass-cache/
+/build/
+/dist/
