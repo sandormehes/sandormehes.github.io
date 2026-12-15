@@ -27,3 +27,9 @@ approved publication exports into the site's media folders.
 
 See [the development guide](docs/DEVELOPMENT.md) for installing prerequisites,
 setting up a second computer, synchronizing work, and checking what will be pushed.
+
+The new artist website follows the recovered [zree brief](docs/PROJECT_BRIEF.md),
+[design system](docs/DESIGN_SYSTEM.md), and
+[information architecture](docs/INFORMATION_ARCHITECTURE.md). These document the
+dark, restrained creative direction; visual studies remain in the private workspace.
+Read [AGENTS.md](AGENTS.md) before continuing work in a new session.

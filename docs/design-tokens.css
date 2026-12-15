@@ -1,0 +1,61 @@
+/* zree: initial working values. See DESIGN_SYSTEM.md for scope and usage. */
+:root {
+    color-scheme: dark;
+
+    --color-background: #080808;
+    --color-surface: #101010;
+    --color-text: #d8d8d8;
+    --color-muted: #969696;
+    --color-strong: #ededed;
+    --color-rule: #303030;
+    --color-control: #777777;
+
+    --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-meta: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    --weight-regular: 400;
+    --text-meta: 0.8125rem;
+    --text-nav: 0.875rem;
+    --text-body: 1rem;
+    --text-section: 1.25rem;
+    --text-intro: 1.25rem;
+    --text-title: 1.75rem;
+    --text-wordmark: 1.875rem;
+    --leading-body: 1.65;
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-24: 6rem;
+    --space-32: 8rem;
+
+    --content-max: 82.5rem;
+    --grid-gap: 1.5rem;
+    --page-margin: clamp(1.5rem, 4vw, 4rem);
+    --reading-measure: 65ch;
+    --rule-width: 1px;
+    --focus-outline: 2px solid var(--color-strong);
+    --motion-fast: 160ms;
+    --motion-normal: 240ms;
+}
+
+@media (max-width: 639px) {
+    :root {
+        --text-nav: 1rem;
+        --text-section: 1.1875rem;
+        --text-intro: 1.125rem;
+        --text-title: 1.5rem;
+        --text-wordmark: 1.625rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --motion-fast: 0ms;
+        --motion-normal: 0ms;
+    }
+}
