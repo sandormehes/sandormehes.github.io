@@ -1,4 +1,4 @@
-# Sandor Mehes website
+# zree website
 
 Source for [www.sandormehes.com](https://www.sandormehes.com/), hosted in the
 `sandormehes/sandormehes.github.io` repository. The site uses static HTML, CSS,
@@ -18,8 +18,15 @@ make serve
 
 Open <http://127.0.0.1:8000>. Stop the preview with Ctrl+C. Run `make check` before
 committing and `make status` to inspect the checkout. The preview serves files
-directly; refresh the browser after editing. External fonts, embeds, and contact
-services may still require an internet connection.
+directly; refresh the browser after editing. The new homepage uses native HTML,
+CSS, and JavaScript. Historical pages and their external embeds remain available
+through the academic archive.
+
+`make serve` optionally loads `../sandormehes-private/artwork/hero.js` in memory
+for local review. That artwork is never copied into Git. Use
+`make serve-public PORT=8002` to inspect the tracked site and its published artwork
+fallback, or `make test` to verify preview isolation. See
+[the architecture notes](docs/ARCHITECTURE.md) for the implementation boundaries.
 
 Keep unpublished artwork and mockups in **`../sandormehes-private/`**, outside this
 checkout. Setup creates `artwork/` and `mockups/` there. Copy only deliberately

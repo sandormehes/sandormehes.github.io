@@ -4,6 +4,7 @@
 
 Read `docs/PROJECT_BRIEF.md`, `docs/DESIGN_SYSTEM.md`, and
 `docs/INFORMATION_ARCHITECTURE.md` before design or content changes. Use
+`docs/ARCHITECTURE.md` for the current implementation boundaries and
 `docs/DEVELOPMENT.md` for local setup and the two-computer Git workflow.
 
 ## Repository boundaries

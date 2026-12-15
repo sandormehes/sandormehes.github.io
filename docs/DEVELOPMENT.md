@@ -15,6 +15,11 @@
   Sass workflow before attempting to regenerate the existing stylesheets.
 - `CNAME` records the existing custom domain. Preserve it during development.
 
+The first `zree` implementation replaces only the homepage and adds isolated
+styles/navigation. The previous homepage is preserved as `archive.html`; existing
+academic detail pages and their assets retain their original URLs. See
+`ARCHITECTURE.md` for the current implementation scope.
+
 ## Prerequisites on each computer
 
 Use a separate local clone on each computer. Do not copy `.git` between machines
@@ -122,6 +127,18 @@ The setup command rejects a private location inside the checkout. Arrange a
 separate private backup or private file sync between the computers; Git does not
 transfer these folders. There are no symlinks to them in the site.
 
+The reviewed hero artwork is a private module at `artwork/hero.js`. `make serve`
+can load it through a fixed loopback-only preview endpoint, injecting its script
+into the homepage response without changing any source files. Only that one module
+is exposed; the private folders cannot be browsed through the server. Copy the
+module separately through your private storage to review the same artwork on
+both computers. Without it, the site uses an already-published archive image.
+
+For a custom private location, use `make setup PRIVATE_DIR="/path/to/private-work"`
+and `make serve PRIVATE_DIR="/path/to/private-work"`. To inspect the exact tracked
+site without private artwork, run `make serve-public PORT=8002` and open
+`http://127.0.0.1:8002/`.
+
 `.gitignore` also excludes reserved local directories, common editable design
 formats, secrets, editor settings, and OS files as a fallback. It intentionally
 allows public image, PDF, audio, and video exports. An unpublished PNG, PDF, or
@@ -145,7 +162,9 @@ existing tracked media and `.DS_Store` files are unchanged by this setup.
 2. Edit the site and refresh <http://127.0.0.1:8000>. For a different port, use
    `make serve PORT=8001`. The server binds to this computer's loopback interface.
    Stop it with Ctrl+C. Without Make, use `python3 scripts/dev.py check` followed
-   by `python3 -m http.server 8000 --bind 127.0.0.1 --directory .` from the root.
+   by `python3 scripts/dev.py serve --port 8000` from the root. A plain
+   `python3 -m http.server` also serves the static site with its published fallback,
+   but does not load the optional private artwork.
 
 3. Check changes and stage only the intended files by their explicit paths:
 
@@ -187,3 +206,7 @@ network panel before committing content changes.
 
 `make status` is read-only and shows branch tracking and remote URLs. Use the
 explicit fetch and remote-verification commands above when checking synchronization.
+
+`make test` uses Python's standard-library test runner to check optional-artwork
+isolation, unchanged source files, private endpoint boundaries, and HTTP HEAD
+responses. It starts temporary loopback servers; no dependencies are installed.

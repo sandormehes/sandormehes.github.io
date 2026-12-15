@@ -1,9 +1,12 @@
 """Dependency-free, repeatable setup and checks for this static website."""
 
 import argparse
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from io import BytesIO
 from pathlib import Path
 import subprocess
 import sys
+from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,6 +56,59 @@ def check() -> None:
     print("Changed-file whitespace: OK")
 
 
+def preview_handler(directory: Path, private_artwork: Path | None):
+    """Serve the site with one optional local artwork module, without copying it."""
+
+    class PreviewHandler(SimpleHTTPRequestHandler):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, directory=str(directory), **kwargs)
+
+        def send_head(self):
+            path = urlsplit(self.path).path
+            module_available = private_artwork is not None and private_artwork.is_file()
+            if path.startswith("/__private__/"):
+                if path != "/__private__/hero.js" or not module_available:
+                    self.send_error(404)
+                    return None
+                content = private_artwork.read_bytes()
+                content_type = "text/javascript; charset=utf-8"
+            elif path in ("/", "/index.html") and module_available:
+                content = (directory / "index.html").read_bytes()
+                script = b'<script type="module" src="/__private__/hero.js"></script>\n'
+                content = content.replace(b"</body>", script + b"</body>", 1)
+                content_type = "text/html; charset=utf-8"
+            else:
+                return super().send_head()
+            self.send_response(200)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(content)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            return BytesIO(content)
+
+    return PreviewHandler
+
+
+def serve(port: int, private_dir: Path, without_private_artwork: bool) -> None:
+    if not 0 < port < 65536:
+        raise ValueError("The port must be between 1 and 65535.")
+    private_dir = private_dir.expanduser().resolve()
+    if private_dir.is_relative_to(ROOT):
+        raise ValueError("The private workspace must be outside the Git checkout.")
+    artwork = None if without_private_artwork else private_dir / "artwork" / "hero.js"
+    handler = preview_handler(ROOT, artwork)
+    with ThreadingHTTPServer(("127.0.0.1", port), handler) as server:
+        print(f"Preview: http://127.0.0.1:{port}/", flush=True)
+        if artwork is not None and artwork.is_file():
+            print(f"Local artwork: {artwork} (served in memory; never copied into Git)", flush=True)
+        else:
+            print("Using the published artwork fallback.", flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            print("\nPreview stopped.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -61,12 +117,20 @@ def main() -> None:
         "--private-dir", type=Path, default=ROOT.parent / "sandormehes-private"
     )
     commands.add_parser("check", help="Check the runtime and changed-file whitespace")
+    serve_parser = commands.add_parser("serve", help="Preview the site on this computer")
+    serve_parser.add_argument("--port", type=int, default=8000)
+    serve_parser.add_argument(
+        "--private-dir", type=Path, default=ROOT.parent / "sandormehes-private"
+    )
+    serve_parser.add_argument("--without-private-artwork", action="store_true")
     args = parser.parse_args()
     check_python()
     if args.command == "setup":
         setup(args.private_dir)
-    else:
+    elif args.command == "check":
         check()
+    else:
+        serve(args.port, args.private_dir, args.without_private_artwork)
 
 
 if __name__ == "__main__":

@@ -1,7 +1,10 @@
 # zree — information architecture
 
-This is the agreed content structure with provisional routes for the new site.
-Do not create routes or replace legacy pages just by adding this specification.
+The first implementation uses homepage sections `#music`, `#radio`, `#instruments`,
+`#projects`, `#about`, and `#contact`. They remain usable without JavaScript.
+The route structure below is the intended later collection structure, once there
+is verified content to populate it. The private episode mockup is not a real
+published episode.
 
 | Section | Proposed route | Purpose |
 | --- | --- | --- |
@@ -53,3 +56,7 @@ mean private. Selective links from relevant instrument projects are appropriate.
 
 Any later migration needs an explicit URL inventory and link verification before
 replacing the existing homepage. Preserve the existing custom domain configuration.
+
+The first homepage replacement preserves the previous homepage as `archive.html`
+and leaves all academic detail pages and assets untouched. The footer provides
+an archive link; legacy homepage fragments also resolve there with JavaScript.

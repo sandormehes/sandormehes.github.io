@@ -1,0 +1,94 @@
+"use strict";
+
+// Old academic navigation continues to resolve to the preserved historical site.
+const legacyFragments = new Set(["#one", "#two", "#three", "#four"]);
+if (legacyFragments.has(window.location.hash)) {
+    window.location.replace(`archive.html${window.location.hash}`);
+} else {
+    const header = document.querySelector(".site-header");
+    const menuButton = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector("#site-nav");
+    const mobile = window.matchMedia("(max-width: 639px)");
+
+    function closeMenu(returnFocus = false) {
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.querySelector("span").textContent = "+";
+        navigation.classList.remove("open");
+        if (returnFocus) menuButton.focus();
+    }
+
+    function markCurrentSection(hash) {
+        for (const link of navigation.querySelectorAll("a")) {
+            if (link.hash === hash) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+        }
+    }
+
+    header.classList.add("has-menu");
+    menuButton.hidden = false;
+    menuButton.addEventListener("click", () => {
+        const open = menuButton.getAttribute("aria-expanded") !== "true";
+        menuButton.setAttribute("aria-expanded", String(open));
+        menuButton.querySelector("span").textContent = open ? "−" : "+";
+        navigation.classList.toggle("open", open);
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") closeMenu(true);
+    });
+
+    navigation.addEventListener("click", event => {
+        const link = event.target.closest("a");
+        if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const section = document.querySelector(link.hash);
+        closeMenu();
+        if (mobile.matches && section) {
+            section.setAttribute("tabindex", "-1");
+            section.focus({ preventScroll: true });
+        }
+    });
+
+    mobile.addEventListener("change", () => {
+        const navHasFocus = navigation.contains(document.activeElement);
+        closeMenu(navHasFocus && mobile.matches);
+    });
+
+    window.addEventListener("hashchange", () => {
+        if (legacyFragments.has(window.location.hash)) {
+            window.location.replace(`archive.html${window.location.hash}`);
+            return;
+        }
+        markCurrentSection(window.location.hash);
+    });
+
+    const sections = [...document.querySelectorAll("main > section[id]")];
+    let scrollFrame = 0;
+
+    function updateCurrentSection() {
+        scrollFrame = 0;
+        let current = sections[0];
+        const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
+        if (atBottom) {
+            // Short final sections can share the same scroll position. Preserve
+            // the requested destination when its heading is still in view.
+            const requested = sections.find(section => `#${section.id}` === window.location.hash);
+            const top = requested?.getBoundingClientRect().top;
+            current = top >= 0 && top < window.innerHeight ? requested : sections.at(-1);
+        } else {
+            const readingLine = Math.min(window.innerHeight / 4, 160);
+            for (const section of sections) {
+                if (section.getBoundingClientRect().top <= readingLine) current = section;
+            }
+        }
+        markCurrentSection(`#${current.id}`);
+    }
+
+    function scheduleSectionUpdate() {
+        if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateCurrentSection);
+    }
+
+    window.addEventListener("scroll", scheduleSectionUpdate, { passive: true });
+    window.addEventListener("resize", scheduleSectionUpdate);
+    window.addEventListener("load", scheduleSectionUpdate);
+    markCurrentSection(window.location.hash);
+}

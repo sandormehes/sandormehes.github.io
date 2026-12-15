@@ -66,18 +66,19 @@ or licensing decisions.
 
 ## Current phase
 
-The local environment is established on `zree`. The current phase defines the
-design system and tests it on a mobile homepage, a radio archive, and an individual
-episode. Desktop homepage composition is included to maintain continuity.
+The local environment and initial design study are established on `zree`. The
+first implementation turns the reviewed direction into a responsive static
+homepage with working section navigation. The private radio and episode studies
+remain references for later content work; their sample data is not publishable.
 
 `DESIGN_SYSTEM.md` separates approved direction from the initial measurable
 specification. Numeric values are an initial working proposal, not a claim that
 the user previously approved exact tokens.
 
-The production framework remains undecided. Astro, TypeScript, content
-collections, and a separate generative layer were proposed; adopting them belongs
-to a subsequent foundation task. The existing public site and archive are the
-migration baseline.
+The first implementation keeps the existing static delivery. Astro, TypeScript,
+and content collections were proposed; adopting them remains a separate framework
+migration. See `ARCHITECTURE.md` for the current boundaries, private artwork
+integration, and preserved historical archive.
 
 ## Storage and publication
 
