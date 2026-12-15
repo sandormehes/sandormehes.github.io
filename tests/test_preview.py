@@ -88,6 +88,21 @@ class PreviewTests(unittest.TestCase):
                     self.assertEqual(int(response.headers["Content-Length"]), length)
                     self.assertEqual(response.read(), b"")
 
+    def test_artwork_is_only_added_to_episode_pages_that_have_a_slot(self):
+        archive = self.site / "radio" / "index.html"
+        archive.parent.mkdir()
+        archive.write_bytes(b'<body><span data-artwork-caption>Published artwork</span></body>')
+        episode = self.site / "radio" / "test-episode" / "index.html"
+        episode.parent.mkdir()
+        episode.write_bytes(b'<body><figure data-artwork></figure></body>')
+        with self.server(self.artwork) as base:
+            for path in ("/radio/test-episode/", "/radio/test-episode/index.html"):
+                with urlopen(base + path) as response:
+                    self.assertIn(b'src="/__private__/hero.js"', response.read())
+            with urlopen(base + "/radio/") as response:
+                self.assertEqual(response.read(), archive.read_bytes())
+        self.assertNotIn(b"/__private__/", episode.read_bytes())
+
 
 if __name__ == "__main__":
     unittest.main()

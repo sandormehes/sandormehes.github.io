@@ -20,6 +20,10 @@ styles/navigation. The previous homepage is preserved as `archive.html`; existin
 academic detail pages and their assets retain their original URLs. See
 `ARCHITECTURE.md` for the current implementation scope.
 
+The Low End Depression archive is now available at `/radio/`, with episode pages
+at `/radio/<slug>/`. `content/radio.json` and `templates/radio/` are the sources;
+the generated HTML in `radio/` is checked in so GitHub Pages needs no build step.
+
 ## Prerequisites on each computer
 
 Use a separate local clone on each computer. Do not copy `.git` between machines
@@ -134,6 +138,12 @@ is exposed; the private folders cannot be browsed through the server. Copy the
 module separately through your private storage to review the same artwork on
 both computers. Without it, the site uses an already-published archive image.
 
+The same optional module can appear on radio episode pages with artwork slots,
+when neither published episode nor show artwork exists. Published artwork takes
+priority on episode pages.
+The radio archive itself does not request it. Public mode disables private artwork
+on both the homepage and episode pages.
+
 For a custom private location, use `make setup PRIVATE_DIR="/path/to/private-work"`
 and `make serve PRIVATE_DIR="/path/to/private-work"`. To inspect the exact tracked
 site without private artwork, run `make serve-public PORT=8002` and open
@@ -210,3 +220,25 @@ explicit fetch and remote-verification commands above when checking synchronizat
 `make test` uses Python's standard-library test runner to check optional-artwork
 isolation, unchanged source files, private endpoint boundaries, and HTTP HEAD
 responses. It starts temporary loopback servers; no dependencies are installed.
+
+## Adding or editing radio episodes
+
+Read `content/README.md` for the content format and current sources. Edit the
+catalog and templates, then run:
+
+```sh
+make radio
+make check
+make test
+make serve
+```
+
+`make serve` renders radio pages before checking and starting the server. Review
+`http://127.0.0.1:8000/radio/` and the affected episode at desktop/mobile sizes.
+Stage the catalog, templates, and regenerated HTML together using explicit paths.
+Both computers reproduce the same pages using the pinned Python version; rendering
+does not make network requests or download audio or artwork.
+
+Keep a published episode's slug stable. A new recording URL or tracklist correction
+can update the existing page. The generator stops if a removed catalog entry would
+leave an obsolete route, so redirects or intentional removals can be reviewed.

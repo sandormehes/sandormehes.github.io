@@ -1,0 +1,153 @@
+{
+  "show": {
+    "title": "Low End Depression",
+    "description": "Bass music, ambient, dub and experimental electronics. Selected by zree.",
+    "source_name": "Lahmacun Radio",
+    "source_url": "https://www.lahmacun.hu/shows/low-end-depression",
+    "image": {
+      "url": "https://media.lahmacun.hu/low-end-depression/0/low_end_depression-cover.jpg",
+      "alt": "Low End Depression show artwork",
+      "caption": "Low End Depression / show artwork"
+    }
+  },
+  "episodes": [
+    {
+      "slug": "test-tone",
+      "title": "Test Tone",
+      "date": "2026-12-01",
+      "description": "The first Low End Depression guest show on Lahmacun Radio. Selected by zree.",
+      "source_url": "https://www.lahmacun.hu/shows/low-end-depression",
+      "audio_url": null,
+      "listen_url": null,
+      "duration_seconds": null,
+      "tracklist_complete": true,
+      "tracklist": [
+        {
+          "artist": "Mosca",
+          "title": "Touchie Riddim Pt1"
+        },
+        {
+          "artist": "Bobby Blackbird",
+          "title": "Shanique Is 5 Mins Away"
+        },
+        {
+          "artist": "Air Max '97",
+          "title": "Mouthfeel"
+        },
+        {
+          "artist": "Brrd",
+          "title": "Gold 93 (Instrumental)"
+        },
+        {
+          "artist": "Duppy Gun & Element",
+          "title": "Rum Song Riddim"
+        },
+        {
+          "artist": "DNGDNGDNG & Prisma",
+          "title": "Abisal"
+        },
+        {
+          "artist": "No Icons",
+          "title": "No Icons"
+        },
+        {
+          "artist": "DOLO PERCUSSION",
+          "title": "DOLO 14"
+        },
+        {
+          "artist": "Equiknoxx",
+          "title": "A Rabbit Spoke To Me When I Woke Up"
+        },
+        {
+          "artist": "Richard Browne",
+          "title": "Grass Cyaat"
+        },
+        {
+          "artist": "Mr. Vegas",
+          "title": "Tabla Riddim"
+        },
+        {
+          "artist": "Leftside & Esco",
+          "title": "Dem Time Deh"
+        },
+        {
+          "artist": "Ward 21",
+          "title": "Bad Belly Riddim"
+        },
+        {
+          "artist": "Sizzla",
+          "title": "Link Up Riddim"
+        },
+        {
+          "artist": "DJ Ojo",
+          "title": "Grape Stomping"
+        },
+        {
+          "artist": "Second Woman",
+          "title": "///\\\\\\\\"
+        },
+        {
+          "artist": "Mumdance & Logos",
+          "title": "FFS"
+        },
+        {
+          "artist": "Dj Nigga Fox",
+          "title": "Hwwambo"
+        },
+        {
+          "artist": "DNGDNGDNG",
+          "title": "Despacio"
+        },
+        {
+          "artist": "Bad Tracking",
+          "title": "XP1 (Ossia remix)"
+        },
+        {
+          "artist": "Buckley",
+          "title": "Carl’s Floorboard"
+        },
+        {
+          "artist": "Bloom",
+          "title": "The Menagerie"
+        },
+        {
+          "artist": "Ben Milstein",
+          "title": "Procratinate"
+        },
+        {
+          "artist": "Soreab",
+          "title": "Wooden Heart"
+        },
+        {
+          "artist": "Kaotic Chemistry",
+          "title": "Illegal Subs"
+        },
+        {
+          "artist": "Mumdance & Logos",
+          "title": "Proto"
+        },
+        {
+          "artist": "Buckley",
+          "title": "Gawy"
+        },
+        {
+          "artist": "Pessimist",
+          "title": "NRG-97"
+        },
+        {
+          "artist": "Something J / DJ Maxximus",
+          "title": "Mercedes Bentley Vs Versace Armani (Something J Nu Skool Rave Edit)"
+        },
+        {
+          "artist": "DNGDNGDNG & Prisma",
+          "title": "Goblinator"
+        },
+        {
+          "artist": "Automatonism",
+          "title": "Step or Be Stepped On"
+        }
+      ],
+      "credits": "Selection and performance: zree.\n\nBroadcast on Lahmacun Radio."
+    }
+  ]
+}

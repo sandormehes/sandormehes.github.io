@@ -67,9 +67,11 @@ or licensing decisions.
 ## Current phase
 
 The local environment and initial design study are established on `zree`. The
-first implementation turns the reviewed direction into a responsive static
-homepage with working section navigation. The private radio and episode studies
-remain references for later content work; their sample data is not publishable.
+implementation includes the responsive static homepage, the Low End Depression
+archive, and individual episode pages. Test Tone uses the artist-supplied title,
+1 December guest-show context, and corrected 31-track list. Recording playback
+remains unavailable until a confirmed URL is provided. Private mockup sample data
+is not used as published episode content.
 
 `DESIGN_SYSTEM.md` separates approved direction from the initial measurable
 specification. Numeric values are an initial working proposal, not a claim that

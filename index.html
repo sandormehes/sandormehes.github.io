@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="assets/css/zree.css">
     <script src="assets/js/zree.js" defer></script>
 </head>
-<body>
+<body data-page="home">
     <a class="skip-link" href="#content">Skip to content</a>
     <header class="site-header shell">
         <a class="wordmark" href="#home" aria-label="zree home">zree</a>
@@ -23,7 +23,7 @@
         </button>
         <nav id="site-nav" aria-label="Main navigation">
             <a href="#music">Music</a>
-            <a href="#radio">Radio</a>
+            <a href="radio/">Radio</a>
             <a href="#instruments">Instruments</a>
             <a href="#projects">Projects</a>
             <a href="#about">About</a>
@@ -49,9 +49,9 @@
                 </div>
             </div>
         </section>
-        <a class="activity-row" href="#radio">
-            <span class="meta muted">Radio</span><span>Low End Depression</span>
-            <span class="muted activity-note">Explore the archive</span><span aria-hidden="true">↗</span>
+        <a class="activity-row" href="radio/test-tone/">
+            <span class="meta muted">Radio</span><span>Low End Depression — Test Tone</span>
+            <time class="meta muted activity-note" datetime="2026-12-01">01 Dec 2026</time><span aria-hidden="true">↗</span>
         </a>
         <section id="music" class="editorial-section" aria-labelledby="music-title">
             <div class="section-label"><h2 id="music-title">Music</h2><p class="meta muted">Productions / releases / DJ mixes</p></div>
@@ -65,7 +65,7 @@
             <div class="section-label"><h2 id="radio-title">Radio</h2><p class="meta muted">Low End Depression</p></div>
             <div class="section-content">
                 <p class="intro">Low End Depression</p><p class="muted">Monthly radio selections.</p>
-                <p class="empty-state">Recordings and tracklists will be added to the archive.</p>
+                <a class="text-action" href="radio/">Explore the radio archive <span aria-hidden="true">↗</span></a>
             </div>
         </section>
         <section id="instruments" class="editorial-section" aria-labelledby="instruments-title">

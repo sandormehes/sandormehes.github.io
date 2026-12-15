@@ -2,13 +2,18 @@
 
 // Old academic navigation continues to resolve to the preserved historical site.
 const legacyFragments = new Set(["#one", "#two", "#three", "#four"]);
-if (legacyFragments.has(window.location.hash)) {
+const isHomepage = document.body.dataset.page === "home";
+if (isHomepage && legacyFragments.has(window.location.hash)) {
     window.location.replace(`archive.html${window.location.hash}`);
 } else {
     const header = document.querySelector(".site-header");
     const menuButton = document.querySelector(".menu-toggle");
     const navigation = document.querySelector("#site-nav");
     const mobile = window.matchMedia("(max-width: 639px)");
+    const sectionLinks = [...navigation.querySelectorAll("a")].filter(link =>
+        link.origin === window.location.origin && link.pathname === window.location.pathname &&
+        link.hash && document.getElementById(link.hash.slice(1))
+    );
 
     function closeMenu(returnFocus = false) {
         menuButton.setAttribute("aria-expanded", "false");
@@ -18,7 +23,7 @@ if (legacyFragments.has(window.location.hash)) {
     }
 
     function markCurrentSection(hash) {
-        for (const link of navigation.querySelectorAll("a")) {
+        for (const link of sectionLinks) {
             if (link.hash === hash) link.setAttribute("aria-current", "location");
             else link.removeAttribute("aria-current");
         }
@@ -40,7 +45,7 @@ if (legacyFragments.has(window.location.hash)) {
     navigation.addEventListener("click", event => {
         const link = event.target.closest("a");
         if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        const section = document.querySelector(link.hash);
+        const section = sectionLinks.includes(link) ? document.getElementById(link.hash.slice(1)) : null;
         closeMenu();
         if (mobile.matches && section) {
             section.setAttribute("tabindex", "-1");
@@ -54,7 +59,7 @@ if (legacyFragments.has(window.location.hash)) {
     });
 
     window.addEventListener("hashchange", () => {
-        if (legacyFragments.has(window.location.hash)) {
+        if (isHomepage && legacyFragments.has(window.location.hash)) {
             window.location.replace(`archive.html${window.location.hash}`);
             return;
         }
@@ -87,8 +92,10 @@ if (legacyFragments.has(window.location.hash)) {
         if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateCurrentSection);
     }
 
-    window.addEventListener("scroll", scheduleSectionUpdate, { passive: true });
-    window.addEventListener("resize", scheduleSectionUpdate);
-    window.addEventListener("load", scheduleSectionUpdate);
+    if (sectionLinks.length && sections.length) {
+        window.addEventListener("scroll", scheduleSectionUpdate, { passive: true });
+        window.addEventListener("resize", scheduleSectionUpdate);
+        window.addEventListener("load", scheduleSectionUpdate);
+    }
     markCurrentSection(window.location.hash);
 }

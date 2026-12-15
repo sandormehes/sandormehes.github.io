@@ -2,8 +2,8 @@
 
 Source for [www.sandormehes.com](https://www.sandormehes.com/), hosted in the
 `sandormehes/sandormehes.github.io` repository. The site uses static HTML, CSS,
-JavaScript, and published media. There is no package installation or build step
-for the current site.
+JavaScript, and published media. There is no package installation or deployment
+build step. A Python command renders radio metadata into checked-in HTML.
 
 Development takes place on **`zree`**, created from `master`. Keep `master` as the
 baseline; publishing or merging into it is a separate, explicitly authorized task.
@@ -27,6 +27,12 @@ for local review. That artwork is never copied into Git. Use
 `make serve-public PORT=8002` to inspect the tracked site and its published artwork
 fallback, or `make test` to verify preview isolation. See
 [the architecture notes](docs/ARCHITECTURE.md) for the implementation boundaries.
+
+The [Low End Depression archive](radio/index.html) and
+[Test Tone episode](radio/test-tone/index.html) use the agreed editorial design.
+Edit [the radio catalog](content/radio.json), then run `make radio` to regenerate
+the pages. [The content guide](content/README.md) explains the fields, sources,
+and missing-recording states. `make serve` renders the catalog automatically.
 
 Keep unpublished artwork and mockups in **`../sandormehes-private/`**, outside this
 checkout. Setup creates `artwork/` and `mockups/` there. Copy only deliberately

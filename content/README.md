@@ -1,0 +1,62 @@
+# Radio content
+
+`radio.json` contains public, artist-approved show and episode metadata. Keep draft
+artwork and private recordings outside the checkout. The renderer never downloads
+or copies media files; published artwork and recordings can use stable HTTPS URLs.
+
+## Current sources
+
+- Show identity, station, and published show-artwork URL: the
+  [official Lahmacun listing](https://www.lahmacun.hu/shows/low-end-depression),
+  checked on 15 December 2026.
+- **Test Tone**: the artist's earlier Low End Depression project discussion supplies
+  the title, 1 December guest-show context, and corrected 31-track list. The most
+  recent corrected list takes precedence over earlier drafts; supplied spelling,
+  punctuation, and running order are preserved.
+- The recording URL and exact recorded duration have not been supplied. They are
+  null, and the episode explicitly says the recording is not available yet. The
+  planned show length is not used as a substitute for an actual recording duration.
+
+## Updating the archive
+
+Edit `content/radio.json`, run `make radio`, then review the generated pages under
+`radio/`. Run `make check` and `make test` before staging the source and generated
+pages together. `make serve` renders the catalog before starting the local server.
+GitHub Pages serves the checked-in HTML directly; no deployment build is needed.
+
+Each episode needs:
+
+- `slug`: a unique, stable lowercase slug with hyphens.
+- `title`: the confirmed episode title.
+- `source_url`: the public source for the show or episode.
+- `date`: confirmed `YYYY-MM-DD` broadcast date, or null when unknown.
+
+Optional fields:
+
+- `description` and `credits`: plain text; separate paragraphs with a blank line.
+- `duration_seconds`: the verified recording duration, or null.
+- `audio_url`: a public direct audio-file URL, or null. A native player appears
+  only when this is supplied, with no autoplay and no initial media preload.
+- `listen_url`: an external listen-back page when the recording is hosted elsewhere.
+- `image`: an approved published image object with `url`, `alt`, and optional
+  `caption`. The public show artwork is used when episode artwork is absent.
+- `tracklist`: ordered objects with `artist`, `title`, and optional `release`/`label`.
+- `tracklist_complete`: true for a full running order; false labels a partial list
+  as “Selected tracks” and does not invent track positions.
+- `tracklist_url`: an optional link to a separately published tracklist.
+
+Missing dates, durations, artwork, and tracklists are never inferred. Avoid signed
+temporary audio URLs, credentials, or links to local private files. A published
+recording URL can be added later without changing the episode slug.
+
+Do not silently remove or rename an existing slug. The renderer refuses to leave
+behind an obsolete generated route; add an intentional redirect or preserve the
+page as part of a separate URL migration. It also refuses to overwrite manually
+maintained pages.
+
+## Generated files
+
+`scripts/radio.py` combines this catalog with `templates/radio/` to generate the
+archive at `/radio/` and episodes at `/radio/<slug>/`. Generated HTML is marked
+with a source comment. Edit the catalog or templates, rather than generated HTML.
+`make check` reports when generated pages are stale.

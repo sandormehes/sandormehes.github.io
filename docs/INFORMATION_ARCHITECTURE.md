@@ -1,17 +1,17 @@
 # zree — information architecture
 
-The first implementation uses homepage sections `#music`, `#radio`, `#instruments`,
-`#projects`, `#about`, and `#contact`. They remain usable without JavaScript.
-The route structure below is the intended later collection structure, once there
-is verified content to populate it. The private episode mockup is not a real
-published episode.
+The homepage uses sections `#music`, `#instruments`, `#projects`, `#about`, and
+`#contact`, plus a radio feature linking to the archive. Radio is implemented at
+`/radio/`, with individual pages at `/radio/<slug>/`. These routes and navigation
+remain usable without JavaScript. The first entry is `/radio/test-tone/`, using
+confirmed artist-supplied metadata and tracklist rather than mockup content.
 
 | Section | Proposed route | Purpose |
 | --- | --- | --- |
 | Home | `/` | Introduction, selected work, chronological current activities |
 | Music | `/music/` | Productions, releases, DJ mixes, selected performances |
-| Radio | `/radio/` | Low End Depression episode archive |
-| Episode | `/radio/<episode-slug>/` | Recording, artwork, verified metadata, tracklist |
+| Radio | `/radio/` | Implemented Low End Depression episode archive |
+| Episode | `/radio/<episode-slug>/` | Implemented recording state, artwork, verified metadata, tracklist |
 | Instruments | `/instruments/` | Instrument designs, demonstrations, documentation |
 | Projects | `/projects/` | Dead Reference and selected collaborations |
 | About | `/about/` | Reserved artistic biography and press materials |
@@ -46,6 +46,13 @@ actions remain readily discoverable.
 
 Optional metadata stays absent until verified. Private mockups may use explicitly
 labelled placeholders, which must not be copied into production as facts.
+
+Radio pages are generated from `content/radio.json` using `templates/radio/`.
+Archive entries are grouped by verified broadcast year and sorted newest first;
+undated entries follow dated ones. Pages link to older/newer episodes when present.
+No search or filter controls are added to the single-entry archive. Recording and
+tracklist availability are independent; an episode can publish its real tracklist
+while its recording is still unavailable.
 
 ## Academic archive
 
