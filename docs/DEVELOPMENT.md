@@ -210,8 +210,8 @@ to keep. Do not force-push or merge into `master` to resolve a sync problem.
 ## What the checks cover
 
 `make check` verifies the pinned Python version and checks staged and unstaged
-diffs for whitespace errors. It does not validate HTML, crawl links, or exercise
-external services. Preview the affected pages and check the browser console and
+diffs for whitespace errors. It also checks radio freshness, local targets, document policies
+and media controls. It does not exercise external services or validate layout. Preview the affected pages and check the browser console and
 network panel before committing content changes.
 
 `make status` is read-only and shows branch tracking and remote URLs. Use the

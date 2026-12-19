@@ -13,9 +13,10 @@ or copies media files; published artwork and recordings can use stable HTTPS URL
   the title, 1 December guest-show context, and corrected 31-track list. The most
   recent corrected list takes precedence over earlier drafts; supplied spelling,
   punctuation, and running order are preserved.
-- The recording URL and exact recorded duration have not been supplied. They are
-  null, and the episode explicitly says the recording is not available yet. The
-  planned show length is not used as a substitute for an actual recording duration.
+- [Test Tone on Mixcloud](https://www.mixcloud.com/zreehun/low-end-depression-test-tone/)
+  supplies the listen-back link, episode cover and recording duration (1:37:35),
+  checked on 19 December 2026. The published cover is stored locally as
+  `/images/test-tone.webp`. Playback is external.
 
 ## Updating the archive
 

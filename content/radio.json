@@ -18,8 +18,13 @@
       "description": "The first Low End Depression guest show on Lahmacun Radio. Selected by zree.",
       "source_url": "https://www.lahmacun.hu/shows/low-end-depression",
       "audio_url": null,
-      "listen_url": null,
-      "duration_seconds": null,
+      "listen_url": "https://www.mixcloud.com/zreehun/low-end-depression-test-tone/",
+      "duration_seconds": 5855,
+      "image": {
+        "url": "/images/test-tone.webp",
+        "alt": "Test Tone cover for Low End Depression 000",
+        "caption": "Low End Depression 000 / Test Tone"
+      },
       "tracklist_complete": true,
       "tracklist": [
         {

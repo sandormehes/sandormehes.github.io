@@ -1,0 +1,78 @@
+.project-main { min-height: calc(100svh - 212px); }
+.project-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: var(--space-8);
+    color: var(--color-muted);
+}
+.project-intro, .project-edition {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--space-16);
+}
+.project-intro { padding-block: var(--space-12) var(--space-24); }
+.project-title h1 {
+    margin-top: var(--space-4);
+    font-size: var(--text-title);
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+}
+.project-description > p + p { margin-top: var(--space-4); }
+.project-description > .project-role { margin-top: var(--space-8); }
+.project-description > .text-action { margin-top: var(--space-2); }
+.project-archive > h2 {
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--color-rule);
+    letter-spacing: normal;
+}
+.project-edition {
+    padding-block: var(--space-16);
+    border-top: 1px solid var(--color-rule);
+}
+.project-edition:last-child { border-bottom: 1px solid var(--color-rule); }
+.edition-heading h3 {
+    margin: var(--space-3) 0 var(--space-2);
+    font-size: var(--text-section);
+    font-weight: var(--weight-regular);
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+}
+.edition-heading > p { font-size: var(--text-nav); }
+.edition-content > p + p { margin-top: var(--space-4); }
+.programme-heading {
+    margin: var(--space-8) 0 var(--space-3);
+    font-weight: var(--weight-regular);
+}
+.programme-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-rule);
+}
+.programme-list li {
+    display: grid;
+    grid-template-columns: 12ch minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: baseline;
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--color-rule);
+    overflow-wrap: anywhere;
+}
+.programme-format {
+    display: block;
+    font-size: var(--text-nav);
+}
+.edition-content > .text-action { margin-top: var(--space-4); }
+
+@media (max-width: 959px) {
+    .project-intro, .project-edition { gap: var(--space-8); }
+}
+@media (max-width: 639px) {
+    .project-main { min-height: calc(100svh - 192px); }
+    .project-back { margin-top: var(--space-3); }
+    .project-intro, .project-edition { grid-template-columns: minmax(0, 1fr); }
+    .project-intro { padding-block: var(--space-8) var(--space-16); }
+    .project-edition { padding-block: var(--space-12); }
+    .programme-list li { gap: var(--space-4); }
+}

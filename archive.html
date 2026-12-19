@@ -3,8 +3,9 @@
 
 <head>
     <title>Academic archive - Sandor Mehes</title>
-    <script src="https://kit.fontawesome.com/a0377a3e1d.js" crossorigin="anonymous"></script>
     <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; style-src 'self'; font-src 'self'; manifest-src 'self'; img-src 'self'; media-src 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Sandor Mehes - Instrument design and research" />
     <meta name="keywords"
@@ -12,10 +13,8 @@
     <meta name="robots" content="nofollow" />
     <meta http-equiv="author" content="Sandor Mehes" />
     <meta http-equiv="pragma" content="no-cache" />
-    <!--[if lte IE 8]><script src="assets/js/ie/html5shiv.js"></script><![endif]-->
     <link rel="stylesheet" href="assets/css/main.css" />
     <link rel="stylesheet" href="assets/css/normalize.min.css" />
-    <!--[if lte IE 8]><link rel="stylesheet" href="assets/css/ie8.css" /><![endif]-->
     <meta name="referrer" content="origin">
 
     <meta property="og:title" content="Sandor Mehes">
@@ -34,12 +33,14 @@
     <link rel="preload" href="assets/fonts/fontawesome-webfont.woff2" as="font">
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="msapplication-config" content="/images/browserconfig.xml">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#080808">
+    <link rel="stylesheet" href="/docs/design-tokens.css">
+    <link rel="stylesheet" href="/assets/css/archive.css">
 </head>
 
 <body>
-    <aside style="position:relative;z-index:10001;padding:12px 24px;background:#080808;color:#d8d8d8;font:14px/1.6 sans-serif">
-        Historical website archive. <a href="index.html" style="color:inherit;text-decoration:underline">Visit zree</a>
+    <aside class="archive-notice">
+        Historical website archive. <a href="index.html">Visit zree</a>
     </aside>
 
     <!-- Header -->
@@ -187,34 +188,7 @@
             <section id="four">
                 <div class="container">
                     <h3>Contact</h3>
-                    <p>If you would like to book me for a workshop, commission an instrument or discuss any other
-                        interesting projects please fill in the form below, or call <a href="tel:+36-50-118-8105">
-                            +36-50-118-8105</a>.
-                        Emails will be answered within a working day.</p>
-                    <form method="POST" action="https://formspree.io/xrgypavq">
-                        <div class="row uniform">
-                            <div class="6u 12u(xsmall)"><input aria-label="Type your name here" type="text" name="name"
-                                    id="name" placeholder="Name" /></div>
-                            <div class="6u 12u(xsmall)"><input aria-label="Type your email here" type="email"
-                                    name="_replyto" id="email" placeholder="Email" /></div>
-                        </div>
-                        <div class="row uniform">
-                            <div class="12u"><input aria-label="Add your subject" type="text" name="subject"
-                                    id="subject" placeholder="Subject" /></div>
-                        </div>
-                        <div class="row uniform">
-                            <div class="12u"><textarea aria-label="Add your message" name="message" id="message"
-                                    placeholder="Message" rows="6"></textarea></div>
-                        </div>
-                        <div class="row uniform">
-                            <div class="12u">
-                                <ul class="actions">
-                                    <li><input type="submit" class="special" value="Send Message" /></li>
-                                    <li><input type="reset" value="Reset Form" /></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </form>
+                    <p><a href="/#contact">Contact zree for bookings, commissions and workshops</a></p>
                 </div>
             </section>
         </div>
@@ -223,23 +197,12 @@
         <section id="footer">
             <div class="container">
                 <ul class="copyright">
-                    <li>Copyright <i class="fa fa-copyright" aria-hidden="true"></i>
-                        <script type="text/javascript">
-                            document.write(new Date().getFullYear());
-                        </script> sandormehes.com. All rights reserved.</li>
+                    <li>Copyright <i class="fa fa-copyright" aria-hidden="true"></i> sandormehes.com. All rights reserved.</li>
                 </ul>
             </div>
         </section>
     </div>
 
-    <!-- Scripts -->
-    <script src="assets/js/jquery.min.js"></script>
-    <script src="assets/js/jquery.scrollzer.min.js"></script>
-    <script src="assets/js/jquery.scrolly.min.js"></script>
-    <script src="assets/js/skel.min.js"></script>
-    <script src="assets/js/util.js"></script>
-    <!--[if lte IE 8]><script src="assets/js/ie/respond.min.js"></script><![endif]-->
-    <script src="assets/js/main.js"></script>
 
 </body>
 

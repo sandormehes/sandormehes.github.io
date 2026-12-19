@@ -13,7 +13,8 @@ confirmed artist-supplied metadata and tracklist rather than mockup content.
 | Radio | `/radio/` | Implemented Low End Depression episode archive |
 | Episode | `/radio/<episode-slug>/` | Implemented recording state, artwork, verified metadata, tracklist |
 | Instruments | `/instruments/` | Instrument designs, demonstrations, documentation |
-| Projects | `/projects/` | Dead Reference and selected collaborations |
+| Projects | `/#projects` | Selected collaborations, linking to project detail pages |
+| Dead Reference | `/projects/dead-reference/` | Concept, zree's role and event archive |
 | About | `/about/` | Reserved artistic biography and press materials |
 | Contact | `/contact/` | Bookings, commissions, workshops, collaborations |
 

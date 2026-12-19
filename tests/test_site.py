@@ -1,0 +1,93 @@
+"""Offline publication checks for the artist site and historical pages."""
+
+from html.parser import HTMLParser
+from pathlib import Path
+import unittest
+from urllib.parse import unquote, urljoin, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+ORIGIN = "https://site.invalid/"
+PAGES = sorted([*ROOT.glob("*.html"), *(ROOT / "radio").rglob("*.html"),
+                *(ROOT / "projects").rglob("*.html"), *(ROOT / "download").rglob("*.html")])
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.tags = []
+        self.feed(path.read_text(encoding="utf-8"))
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        self.tags.append((tag, dict(attrs)))
+
+
+class SiteTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pages = {p.relative_to(ROOT): Page(p).tags for p in PAGES}
+
+    def test_content_policy_and_scripts(self):
+        for path, tags in self.pages.items():
+            with self.subTest(page=path):
+                policy = None
+                for tag, attrs in tags:
+                    if tag == "meta" and attrs.get("http-equiv", "").lower() == "content-security-policy":
+                        rules = [s.split() for s in attrs["content"].split(";") if s.strip()]
+                        policy = {key: values for key, *values in rules}
+                        for key in ("default-src", "base-uri", "object-src", "form-action"):
+                            self.assertEqual(policy[key], ["'none'"])
+                        self.assertIn(policy.get("script-src", ["'none'"]), [["'self'"], ["'none'"]])
+                    if tag in ("script", "link", "body"):
+                        self.assertIsNotNone(policy)
+                    self.assertNotIn(tag, ("base", "form", "iframe", "object", "embed", "style"))
+                    self.assertFalse(any(k.startswith("on") or k == "style" for k in attrs))
+                    if tag == "script":
+                        self.assertEqual(policy.get("script-src"), ["'self'"])
+                        self.assertIn(attrs.get("src"), ("assets/js/zree.js", "/assets/js/zree.js", "/assets/js/archive.js"))
+                    if "data-embed" in attrs:
+                        self.assertTrue(attrs["data-embed"].startswith("https://www.youtube-nocookie.com/embed/"))
+                        self.assertEqual(policy["frame-src"], ["https://www.youtube-nocookie.com"])
+                        self.assertTrue(attrs["href"].startswith("https://www.youtube.com/"))
+                self.assertIsNotNone(policy)
+
+    def test_local_files_and_anchors(self):
+        for path, tags in self.pages.items():
+            for tag, attrs in tags:
+                for key in ("href", "src"):
+                    if not attrs.get(key):
+                        continue
+                    url = urlsplit(urljoin(ORIGIN + path.as_posix(), attrs[key]))
+                    with self.subTest(page=path, link=attrs[key]):
+                        if url.netloc != "site.invalid":
+                            if tag == "a":
+                                self.assertIn(url.scheme, ("https", "http", "mailto", "tel"))
+                            else:
+                                self.assertEqual(url.scheme, "https")
+                                self.assertIn(tag, ("img", "audio"))
+                                if tag == "img":
+                                    self.assertEqual(url.netloc, "media.lahmacun.hu")
+                            continue
+                        target = Path(unquote(url.path).lstrip("/"))
+                        if (ROOT / target).is_dir():
+                            target /= "index.html"
+                        self.assertTrue((ROOT / target).is_file(), target)
+                        if url.fragment and target in self.pages:
+                            self.assertIn(unquote(url.fragment), {a.get("id") for _, a in self.pages[target]})
+
+    def test_archive_media(self):
+        clips = []
+        videos = []
+        for path, tags in self.pages.items():
+            for tag, attrs in tags:
+                if tag in ("audio", "video"):
+                    self.assertIn("controls", attrs)
+                    self.assertNotIn("autoplay", attrs)
+                    self.assertEqual(attrs.get("preload"), "none")
+                if tag == "audio" and path.parent == Path("."):
+                    self.assertTrue(attrs["aria-label"])
+                    clips.append(attrs["src"])
+                if "data-embed" in attrs:
+                    videos.append(attrs["data-embed"])
+        self.assertEqual(len(clips), 43)
+        self.assertEqual(len(set(videos)), 7)

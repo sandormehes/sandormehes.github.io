@@ -3,8 +3,9 @@
 
 <head>
     <title>Exploring the Parameter Space of a String-Plate | Sandor Mehes</title>
-    <script src="https://kit.fontawesome.com/a0377a3e1d.js" crossorigin="anonymous"></script>
     <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; style-src 'self'; font-src 'self'; manifest-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="nofollow" />
     <meta http-equiv="author" content="Sandor Mehes" />
@@ -12,11 +13,8 @@
     <meta name="keywords"
         content="real-time physical modelling, parametric explorability, music improvisation, nonlinearity, NIME, research, instrument design" />
     <meta http-equiv="pragma" content="no-cache" />
-    <!--[if lte IE 8]><script src="assets/js/ie/html5shiv.js"></script><![endif]-->
     <link rel="stylesheet" href="assets/css/main.css" />
     <link rel="stylesheet" href="assets/css/normalize.min.css">
-    <link rel="stylesheet" href="assets/css/player.css">
-    <!--[if lte IE 8]><link rel="stylesheet" href="assets/css/ie8.css" /><![endif]-->
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
@@ -25,24 +23,28 @@
     <link rel="shortcut icon" href="/favicon.ico">
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="msapplication-config" content="/images/browserconfig.xml">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#080808">
+    <link rel="stylesheet" href="/docs/design-tokens.css">
+    <link rel="stylesheet" href="/assets/css/archive.css">
+    <script defer src="/assets/js/archive.js"></script>
 </head>
 
 <body>
+    <aside class="archive-notice">Academic archive · <a href="/">Visit zree</a></aside>
 
     <!-- Header -->
     <section id="header">
         <header>
             <span class="image avatar"><img src="images/avatar.jpg" alt=":)" /></span>
-            <h1 id="logo"><a href="index.html#one">Sandor Mehes</a></h1>
+            <h1 id="logo"><a href="/archive.html#one">Sandor Mehes</a></h1>
             <p>Ph.D. student, audio enthusiast<br /> and vinyl junkie</p>
         </header>
         <nav id="nav">
             <ul>
-                <li><a href="index.html#one">Projects</a></li>
-                <li><a href="index.html#two">Publications</a></li>
-                <li><a href="index.html#three">About Me</a></li>
-                <li><a href="index.html#four">Contact</a></li>
+                <li><a href="/archive.html#one">Projects</a></li>
+                <li><a href="/archive.html#two">Publications</a></li>
+                <li><a href="/archive.html#three">About Me</a></li>
+                <li><a href="/archive.html#four">Contact</a></li>
             </ul>
         </nav>
         <footer>
@@ -91,9 +93,8 @@
                         <hr />
 
                         <h4>Video</h4>
-                        <div class="video-container">
-                            <iframe width="560" height="315" src="https://www.youtube.com/embed/k8Latz0Dlu0?rel=0"
-                                frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                        <div class="video-example">
+                            <a href="https://www.youtube.com/watch?v=k8Latz0Dlu0" data-embed="https://www.youtube-nocookie.com/embed/k8Latz0Dlu0?rel=0">Virtual-acoustic instrument design on YouTube</a>
                         </div>
 
                         <hr />
@@ -101,19 +102,24 @@
                         <h4>Sound Examples</h4>
                         <p>The system was made available for a few hours to four musicians of varying background and
                             experience, each of whom produced a short piece of music.</p>
-                        <div class="mediatec-cleanaudioplayer">
-                            <ul data-theme="light" data-disable-controls="false" data-autoplay="false"
-                                data-playlist-height="300px">
-                                <li data-title="Musician #1" data-type="wav"
-                                    data-url="publications/nime17/audio/musician1.wav" data-free="false"></li>
-                                <li data-title="Musician #2" data-type="wav"
-                                    data-url="publications/nime17/audio/musician2.wav" data-free="false"></li>
-                                <li data-title="Musician #3" data-type="wav"
-                                    data-url="publications/nime17/audio/musician3.wav" data-free="false"></li>
-                                <li data-title="Musician #4" data-type="wav"
-                                    data-url="publications/nime17/audio/musician4.wav" data-free="false"></li>
-                            </ul>
-                        </div>
+                        <ol class="recordings">
+                            <li>
+                                <span>Musician #1</span>
+                                <audio controls preload="none" aria-label="Musician #1" src="publications/nime17/audio/musician1.wav"></audio>
+                            </li>
+                            <li>
+                                <span>Musician #2</span>
+                                <audio controls preload="none" aria-label="Musician #2" src="publications/nime17/audio/musician2.wav"></audio>
+                            </li>
+                            <li>
+                                <span>Musician #3</span>
+                                <audio controls preload="none" aria-label="Musician #3" src="publications/nime17/audio/musician3.wav"></audio>
+                            </li>
+                            <li>
+                                <span>Musician #4</span>
+                                <audio controls preload="none" aria-label="Musician #4" src="publications/nime17/audio/musician4.wav"></audio>
+                            </li>
+                        </ol>
 
                         <hr />
 
@@ -133,24 +139,12 @@
         <section id="footer">
             <div class="container">
                 <ul class="copyright">
-                    <li>Copyright <i class="fa fa-copyright" aria-hidden="true"></i>
-                        <script type="text/javascript">
-                            document.write(new Date().getFullYear());
-                        </script> sandormehes.com. All rights reserved.</li>
+                    <li>Copyright <i class="fa fa-copyright" aria-hidden="true"></i> sandormehes.com. All rights reserved.</li>
                 </ul>
             </div>
         </section>
     </div>
 
-    <!-- Scripts -->
-    <script src="assets/js/jquery.min.js"></script>
-    <script src="assets/js/jquery.scrollzer.min.js"></script>
-    <script src="assets/js/jquery.scrolly.min.js"></script>
-    <script src="assets/js/skel.min.js"></script>
-    <script src="assets/js/util.js"></script>
-    <!--[if lte IE 8]><script src="assets/js/ie/respond.min.js"></script><![endif]-->
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/jquery.cleanaudioplayer.js"></script>
 </body>
 
 </html>

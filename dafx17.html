@@ -3,19 +3,17 @@
 
 <head>
     <title>An Explorative String-Bridge-Plate Model with Tunable Parameters | Sandor Mehes</title>
-    <script src="https://kit.fontawesome.com/a0377a3e1d.js" crossorigin="anonymous"></script>
     <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; style-src 'self'; font-src 'self'; manifest-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="nofollow" />
     <meta name="description" content="An Explorative String-Bridge-Plate Model with Tunable Parameters" />
     <meta name="keywords" content="" />
     <meta http-equiv="author" content="Sandor Mehes" />
     <meta http-equiv="pragma" content="no-cache" />
-    <!--&lbrack;if lte IE 8&rbrack;><script src="assets/js/ie/html5shiv.js"></script><!&lbrack;endif&rbrack;-->
     <link rel="stylesheet" href="assets/css/main.css" />
     <link rel="stylesheet" href="assets/css/normalize.min.css">
-    <link rel="stylesheet" href="assets/css/player.css">
-    <!--&lbrack;if lte IE 8&rbrack;><link rel="stylesheet" href="assets/css/ie8.css" /><!&lbrack;endif&rbrack;-->
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
@@ -24,24 +22,28 @@
     <link rel="shortcut icon" href="/favicon.ico">
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="msapplication-config" content="/images/browserconfig.xml">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#080808">
+    <link rel="stylesheet" href="/docs/design-tokens.css">
+    <link rel="stylesheet" href="/assets/css/archive.css">
+    <script defer src="/assets/js/archive.js"></script>
 </head>
 
 <body>
+    <aside class="archive-notice">Academic archive · <a href="/">Visit zree</a></aside>
 
     <!-- Header -->
     <section id="header">
         <header>
             <span class="image avatar"><img src="images/avatar.jpg" alt=":)" /></span>
-            <h1 id="logo"><a href="index.html#one">Sandor Mehes</a></h1>
+            <h1 id="logo"><a href="/archive.html#one">Sandor Mehes</a></h1>
             <p>Ph.D. student, audio enthusiast<br /> and vinyl junkie</p>
         </header>
         <nav id="nav">
             <ul>
-                <li><a href="index.html#one">Projects</a></li>
-                <li><a href="index.html#two">Publications</a></li>
-                <li><a href="index.html#three">About Me</a></li>
-                <li><a href="index.html#four">Contact</a></li>
+                <li><a href="/archive.html#one">Projects</a></li>
+                <li><a href="/archive.html#two">Publications</a></li>
+                <li><a href="/archive.html#three">About Me</a></li>
+                <li><a href="/archive.html#four">Contact</a></li>
             </ul>
         </nav>
         <footer>
@@ -102,59 +104,61 @@
                             semi-regular perturbations in the string and plate vibrations, giving semi-chaotic sounding
                             patterns that can occur at different time scales &lpar;i.e. varying from rattling at
                             sub-sonic rates to broadband noise-like buzzing&rpar;.</p>
-                        <div class="video-container">
-                            <iframe width="560" height="315" src="https://www.youtube.com/embed/MqI_2UpjKyU?rel=0"
-                                frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                        <div class="video-example">
+                            <a href="https://www.youtube.com/watch?v=MqI_2UpjKyU" data-embed="https://www.youtube-nocookie.com/embed/MqI_2UpjKyU?rel=0">String, bridge and plate model on YouTube</a>
                         </div>
                         <hr />
                         <h4>Off-Line Sound Examples</h4>
                         <p>Here are a few sound examples, all created off-line. Some of these match the result of a
                             Figure in the paper.</p>
-                        <div class="mediatec-cleanaudioplayer">
-                            <ul data-theme="light" data-disable-controls="false" data-autoplay="false"
-                                data-playlist-height="300px">
-                                <li data-title="Linear coupling between string, bridge, and plate &lpar;Rbs = 6&rpar; &lbrack;Figure 4&lpar;a&rpar;&rbrack;"
-                                    data-type="wav" data-url="publications/dafx17/audio/offline/string_like_Rbs6.wav"
-                                    data-free="false"></li>
-                                <li data-title="Linear coupling between string, bridge, and plate &lpar;Rbs = 0.6&rpar; &lbrack;Figure 4&lpar;b&rpar;&rbrack;"
-                                    data-type="wav" data-url="publications/dafx17/audio/offline/string_like_Rbs0p6.wav"
-                                    data-free="false"></li>
-                                <li data-title="... some further string-like sounds &lbrack;collaged&rbrack;, with stiffening spring connections"
-                                    data-type="wav"
-                                    data-url="publications/dafx17/audio/offline/string_like_examples.wav"
-                                    data-free="false"></li>
-                                <li data-title="Strong string-plate coupling &lpar;linear, &eta; = 0&rpar; &lbrack;Figure 5 &lpar;left plot&rpar;&rbrack;"
-                                    data-type="wav" data-url="publications/dafx17/audio/offline/plate_like_eta0.wav"
-                                    data-free="false"></li>
-                                <li data-title="Strong string-plate coupling &lpar;nonlinear, &eta; = 1&rpar; &lbrack;Figure 5 &lpar;right plot&rpar;&rbrack;"
-                                    data-type="wav" data-url="publications/dafx17/audio/offline/plate_like_eta1.wav"
-                                    data-free="false"></li>
-                                <li data-title="... more percussive sounds &lbrack;collaged&rbrack;" data-type="wav"
-                                    data-url="publications/dafx17/audio/offline/percussion.wav" data-free="false"></li>
-                                <li data-title="Example of a rattling bridge &lbrack;Figure 6&rbrack;" data-type="wav"
-                                    data-url="publications/dafx17/audio/offline/rattle.wav" data-free="false"></li>
-                                <li data-title="... more rattling sounds &lbrack;collaged&rbrack;" data-type="wav"
-                                    data-url="publications/dafx17/audio/offline/rattling_examples.wav"
-                                    data-free="false"></li>
-                            </ul>
-                        </div>
+                        <ol class="recordings">
+                            <li>
+                                <span>Linear coupling between string, bridge, and plate &lpar;Rbs = 6&rpar; &lbrack;Figure 4&lpar;a&rpar;&rbrack;</span>
+                                <audio controls preload="none" aria-label="Linear coupling between string, bridge, and plate &lpar;Rbs = 6&rpar; &lbrack;Figure 4&lpar;a&rpar;&rbrack;" src="publications/dafx17/audio/offline/string_like_Rbs6.wav"></audio>
+                            </li>
+                            <li>
+                                <span>Linear coupling between string, bridge, and plate &lpar;Rbs = 0.6&rpar; &lbrack;Figure 4&lpar;b&rpar;&rbrack;</span>
+                                <audio controls preload="none" aria-label="Linear coupling between string, bridge, and plate &lpar;Rbs = 0.6&rpar; &lbrack;Figure 4&lpar;b&rpar;&rbrack;" src="publications/dafx17/audio/offline/string_like_Rbs0p6.wav"></audio>
+                            </li>
+                            <li>
+                                <span>... some further string-like sounds &lbrack;collaged&rbrack;, with stiffening spring connections</span>
+                                <audio controls preload="none" aria-label="... some further string-like sounds &lbrack;collaged&rbrack;, with stiffening spring connections" src="publications/dafx17/audio/offline/string_like_examples.wav"></audio>
+                            </li>
+                            <li>
+                                <span>Strong string-plate coupling &lpar;linear, &eta; = 0&rpar; &lbrack;Figure 5 &lpar;left plot&rpar;&rbrack;</span>
+                                <audio controls preload="none" aria-label="Strong string-plate coupling &lpar;linear, &eta; = 0&rpar; &lbrack;Figure 5 &lpar;left plot&rpar;&rbrack;" src="publications/dafx17/audio/offline/plate_like_eta0.wav"></audio>
+                            </li>
+                            <li>
+                                <span>Strong string-plate coupling &lpar;nonlinear, &eta; = 1&rpar; &lbrack;Figure 5 &lpar;right plot&rpar;&rbrack;</span>
+                                <audio controls preload="none" aria-label="Strong string-plate coupling &lpar;nonlinear, &eta; = 1&rpar; &lbrack;Figure 5 &lpar;right plot&rpar;&rbrack;" src="publications/dafx17/audio/offline/plate_like_eta1.wav"></audio>
+                            </li>
+                            <li>
+                                <span>... more percussive sounds &lbrack;collaged&rbrack;</span>
+                                <audio controls preload="none" aria-label="... more percussive sounds &lbrack;collaged&rbrack;" src="publications/dafx17/audio/offline/percussion.wav"></audio>
+                            </li>
+                            <li>
+                                <span>Example of a rattling bridge &lbrack;Figure 6&rbrack;</span>
+                                <audio controls preload="none" aria-label="Example of a rattling bridge &lbrack;Figure 6&rbrack;" src="publications/dafx17/audio/offline/rattle.wav"></audio>
+                            </li>
+                            <li>
+                                <span>... more rattling sounds &lbrack;collaged&rbrack;</span>
+                                <audio controls preload="none" aria-label="... more rattling sounds &lbrack;collaged&rbrack;" src="publications/dafx17/audio/offline/rattling_examples.wav"></audio>
+                            </li>
+                        </ol>
                         <hr />
                         <h4>On-Line Sound Example</h4>
                         <p>More examples, but now with time-varying parameters.</p>
-                        <div class="mediatec-cleanaudioplayer">
-                            <ul data-theme="light" data-disable-controls="false" data-autoplay="false"
-                                data-playlist-height="300px">
-                                <li data-title="Slowly introducing rattling &lpar;notice the period-doubling effect&rpar;"
-                                    data-type="wav" data-url="publications/dafx17/audio/online/rattle_fade.wav"
-                                    data-free="false"></li>
-                            </ul>
-                        </div>
+                        <ol class="recordings">
+                            <li>
+                                <span>Slowly introducing rattling &lpar;notice the period-doubling effect&rpar;</span>
+                                <audio controls preload="none" aria-label="Slowly introducing rattling &lpar;notice the period-doubling effect&rpar;" src="publications/dafx17/audio/online/rattle_fade.wav"></audio>
+                            </li>
+                        </ol>
                         <hr />
                         <h4>Live Sound Example with Controller</h4>
                         <p>Here you see and hear the real-time controlled system </p>
-                        <div class="video-container">
-                            <iframe width="560" height="315" src="https://www.youtube.com/embed/5zHJK8Fjdn4"
-                                frameborder="0" allowfullscreen></iframe>
+                        <div class="video-example">
+                            <a href="https://www.youtube.com/watch?v=5zHJK8Fjdn4" data-embed="https://www.youtube-nocookie.com/embed/5zHJK8Fjdn4">Real-time control on YouTube</a>
                         </div>
                         <hr />
                         <h4>Downloads</h4>
@@ -171,24 +175,12 @@
         <section id="footer">
             <div class="container">
                 <ul class="copyright">
-                    <li>Copyright <i class="fa fa-copyright" aria-hidden="true"></i>
-                        <script type="text/javascript">
-                            document.write(new Date().getFullYear());
-                        </script> sandormehes.com. All rights reserved.</li>
+                    <li>Copyright <i class="fa fa-copyright" aria-hidden="true"></i> sandormehes.com. All rights reserved.</li>
                 </ul>
             </div>
         </section>
     </div>
 
-    <!-- Scripts -->
-    <script src="assets/js/jquery.min.js"></script>
-    <script src="assets/js/jquery.scrollzer.min.js"></script>
-    <script src="assets/js/jquery.scrolly.min.js"></script>
-    <script src="assets/js/skel.min.js"></script>
-    <script src="assets/js/util.js"></script>
-    <!--&lbrack;if lte IE 8&rbrack;><script src="assets/js/ie/respond.min.js"></script><!&lbrack;endif&rbrack;-->
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/jquery.cleanaudioplayer.js"></script>
 </body>
 
 </html>

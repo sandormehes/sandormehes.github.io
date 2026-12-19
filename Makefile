@@ -6,7 +6,7 @@ PRIVATE_DIR ?= ../sandormehes-private
 
 help:
 	@echo "make setup  - configure this clone and create private workspace folders"
-	@echo "make check  - verify the Python version and check changed-file whitespace"
+	@echo "make check  - check Python, whitespace, radio output and static site policies"
 	@echo "make test   - verify radio publishing and preview artwork isolation"
 	@echo "make radio  - render the radio archive and episode pages"
 	@echo "make serve  - preview at http://127.0.0.1:8000 (PORT=8001 to override)"
@@ -19,6 +19,7 @@ setup:
 check:
 	$(PYTHON) scripts/dev.py check
 	$(PYTHON) scripts/radio.py check
+	$(PYTHON) -m unittest discover -s tests -p test_site.py
 
 radio:
 	$(PYTHON) scripts/radio.py build

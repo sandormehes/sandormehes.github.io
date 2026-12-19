@@ -1,0 +1,93 @@
+/* Preserve the historical article layout without the off-canvas menu plugin. */
+body, #wrapper, #footer {
+    background: var(--color-background);
+    color: var(--color-text);
+    font: var(--text-body)/var(--leading-body) var(--font-body);
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+#header, .archive-notice {
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+.archive-notice {
+    padding: 12px 24px;
+    font-size: var(--text-nav);
+}
+#header > header p, #header a, #header > footer .icons li a,
+#footer .copyright, #main header p { color: var(--color-muted); }
+#header > footer { position: static; }
+#header > nav ul li, #main > section, #main .features article, hr {
+    border-color: var(--color-rule);
+    border-width: 1px;
+}
+#main :is(h1, h2, h3, h4, h5, h6, strong, b), #logo {
+    color: var(--color-strong);
+    font-weight: 400;
+    line-height: 1.4;
+}
+#main :is(h2, h3) { font-size: var(--text-title); }
+#main :is(h4, h5) { font-size: var(--text-section); }
+#main img, #header img { filter: grayscale(1); max-width: 100%; }
+body a:hover, #main a:hover, #footer a:hover { color: var(--color-strong) !important; }
+#main .button, .video-example button {
+    background: var(--color-surface);
+    border: 1px solid var(--color-control);
+    border-radius: 0;
+    font: var(--text-nav)/1.5 var(--font-body);
+    color: var(--color-text) !important;
+    padding: 10px 16px;
+    min-height: 44px;
+    height: auto;
+    white-space: normal;
+    cursor: pointer;
+}
+#main .button:hover, .video-example button:hover { border-color: var(--color-strong); }
+body :focus-visible { outline: var(--focus-outline); outline-offset: 3px; }
+#nav a:focus-visible { outline-offset: -4px; }
+.recordings { list-style: none; padding: 0; }
+#main .recordings li {
+    display: grid;
+    gap: 12px;
+    padding: 20px 0;
+    border-top: 1px solid var(--color-rule);
+}
+.recordings audio {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 32rem;
+}
+.video-example { margin: 0 0 2rem; }
+.video-example button { margin: 0 1rem 0.5rem 0; }
+.video-example iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    margin-bottom: 12px;
+    border: 0;
+}
+@media (max-width: 1024px) {
+    #header {
+        position: static;
+        transform: none;
+        transition: none;
+        width: 100%;
+        height: auto;
+    }
+    #header > header { padding: 20px 0 0; }
+    #header > header .avatar, #header > header p { display: none; }
+    #header > footer { margin: 0; padding: 8px; }
+    #header > nav ul { display: flex; flex-wrap: wrap; justify-content: center; }
+    #header > nav ul li { border: 0; }
+    #header > nav ul li a { padding: 12px; font-size: var(--text-nav); }
+    #wrapper { padding: 0; }
+}
+@media (max-width: 639px) {
+    #main :is(h2, h3) { font-size: 1.5rem; }
+    #main .image.left, #main .image.right { float: none; width: 100%; max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+}
