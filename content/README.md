@@ -61,3 +61,26 @@ maintained pages.
 archive at `/radio/` and episodes at `/radio/<slug>/`. Generated HTML is marked
 with a source comment. Edit the catalog or templates, rather than generated HTML.
 `make check` reports when generated pages are stale.
+
+## Music and artist pages
+
+Edit `music.json` for selections. A mix references a radio episode by slug
+and adds a listening note. Performances use title, date, venue, role and URL.
+Productions use title, date, URL and an optional role. Use confirmed releases
+only. The section stays hidden while the list is empty.
+
+The short and long biographies come from the downloadable `press.txt`.
+Keep the section headings and contact line order. The instrument examples use
+existing WAV files documented in NIME 2017, DAFx 2016 and DAFx 2017. Fields
+of Feedback is credited as a performance, with design by Robin Renwick.
+The artist's public [Mixcloud profile](https://www.mixcloud.com/zreehun/)
+and the two Dead Reference programmes supply the music and biography context.
+
+Run `make radio portfolio` and `make check`. Review the generated artist pages
+at /music/, /instruments/ and /about/ before committing.
+
+Instrument sample labels and local WAV paths live in `samples.json`.
+The portfolio generator reads WAV headers to display durations without loading
+audio in the visitor's browser. Keep sample keys aligned with the instrument
+template. Run `make radio portfolio` after adding an episode to refresh both
+the public pages and `sitemap.xml`. Shared links use the host from `CNAME`.

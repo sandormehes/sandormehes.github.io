@@ -77,7 +77,7 @@ class RadioTests(unittest.TestCase):
         raw["episodes"][0]["tracklist"][0]["artist"] = '<img src=x onerror="alert(1)">'
         page = render(validate(raw))["radio/test-episode/index.html"]
         tags = Elements(page).elements
-        self.assertEqual([attrs.get("src") for tag, attrs in tags if tag == "script"], ["/assets/js/zree.js"])
+        self.assertEqual([attrs["src"].split("?")[0] for tag, attrs in tags if tag == "script"], ["/assets/js/zree.js"])
         self.assertFalse(any("onerror" in attrs for _, attrs in tags))
         self.assertIn("&lt;script&gt;", page)
         self.assertIn("Selected tracks", page)

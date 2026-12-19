@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; style-src 'self'; font-src 'self'; manifest-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="$description">
+    <meta property="og:title" content="$title">
+    <meta property="og:description" content="$description">
+    <meta property="og:type" content="website">
+    <title>$title</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+$sharing
+    <link rel="stylesheet" href="/docs/design-tokens.css">
+    <link rel="stylesheet" href="/assets/css/zree.css?v=3">
+    <link rel="stylesheet" href="/assets/css/portfolio.css">
+    <script src="/assets/js/zree.js?v=2" defer></script>
+</head>
+<body data-page="$page">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header shell">
+        <a class="wordmark" href="/" aria-label="zree home">zree</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+            Menu <span aria-hidden="true">+</span>
+        </button>
+        <nav id="site-nav" aria-label="Main navigation">
+            <a href="/music/"$music_current>Music</a>
+            <a href="/radio/">Radio</a>
+            <a href="/instruments/"$instruments_current>Instruments</a>
+            <a href="/#projects">Projects</a>
+            <a href="/about/"$about_current>About</a>
+            <a href="/#contact">Contact</a>
+        </nav>
+    </header>
+    <main id="content" class="shell folio" tabindex="-1">
+$body
+    </main>
+    <footer class="site-footer shell">
+        <a href="/">zree</a>
+        <span class="meta muted">Music / radio / instruments</span>
+        <a class="archive-link" href="/archive.html">Academic archive <span aria-hidden="true">↗</span></a>
+    </footer>
+</body>
+</html>

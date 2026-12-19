@@ -17,5 +17,6 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/radio.py check
+      - run: python3 scripts/portfolio.py check
       - run: make test
       - run: node --check assets/js/zree.js && node --check assets/js/archive.js

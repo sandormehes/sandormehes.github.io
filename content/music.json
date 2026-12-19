@@ -1,0 +1,32 @@
+{
+  "mixes": [
+    {
+      "episode": "test-tone",
+      "note": "Mosca opens with Touchie Riddim Pt1. Dancehall gives way to fractured club rhythms, with Mumdance & Logos and Pessimist in the closing stretch."
+    }
+  ],
+  "productions": [],
+  "performances": [
+    {
+      "date": "2026-12-18",
+      "title": "Dead Reference 1.5",
+      "venue": "Monokultur, Budapest",
+      "role": "Closing DJ set after DJ Ren",
+      "url": "/projects/dead-reference/#edition-1-5"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Dead Reference 1.0",
+      "venue": "Turbina Klubszoba, Budapest",
+      "role": "Opening and closing DJ sets",
+      "url": "/projects/dead-reference/#edition-1-0"
+    },
+    {
+      "date": "2016-07-27",
+      "title": "Fields of Feedback",
+      "venue": "SARC Sonic Lab, Queen’s University Belfast",
+      "role": "Ensemble performance",
+      "url": "/fieldsoffeedback.html"
+    }
+  ]
+}

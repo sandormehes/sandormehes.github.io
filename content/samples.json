@@ -1,0 +1,30 @@
+{
+  "sample_1": {
+    "title": "Musician 1",
+    "src": "/publications/nime17/audio/musician1.wav"
+  },
+  "sample_2": {
+    "title": "Musician 3",
+    "src": "/publications/nime17/audio/musician3.wav"
+  },
+  "sample_3": {
+    "title": "Linear coupling",
+    "src": "/publications/dafx17/audio/offline/string_like_Rbs6.wav"
+  },
+  "sample_4": {
+    "title": "Rattle introduced gradually",
+    "src": "/publications/dafx17/audio/online/rattle_fade.wav"
+  },
+  "sample_5": {
+    "title": "C3 with thread",
+    "src": "/publications/dafx16/audio/investigative%20sound%20examples/ex1.wav"
+  },
+  "sample_6": {
+    "title": "C3 without thread",
+    "src": "/publications/dafx16/audio/investigative%20sound%20examples/ex4.wav"
+  },
+  "sample_7": {
+    "title": "Four-string drone in C",
+    "src": "/publications/dafx16/audio/raga/raga.wav"
+  }
+}

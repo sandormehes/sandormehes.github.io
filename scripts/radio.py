@@ -10,6 +10,11 @@ from string import Template
 import sys
 from urllib.parse import urlsplit
 
+if __package__:
+    from .metadata import sharing
+else:
+    from metadata import sharing
+
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content" / "radio.json"
@@ -128,8 +133,9 @@ def render(catalog, templates=TEMPLATES):
     show, episodes = catalog["show"], catalog["episodes"]
     template = lambda name, **values: Template((templates / name).read_text(encoding="utf-8")).substitute(values)
 
-    def document(title, description, body):
-        page = template("layout.html", title=escape(title), description=escape(description, quote=True), body=body)
+    def document(title, description, body, route, artwork):
+        page = template("layout.html", title=escape(title), description=escape(description, quote=True),
+                        body=body, sharing=sharing(route, artwork))
         return STAMP + "\n".join(line.rstrip() for line in page.splitlines()) + "\n"
 
     groups = {}
@@ -147,7 +153,7 @@ def render(catalog, templates=TEMPLATES):
     if not group_html:
         group_html.append('<section class="radio-empty" aria-label="Episode archive"><p>Episodes will appear here as recordings and details become available.</p></section>')
     body = template("archive.html", show_title=escape(show["title"]), show_description=escape(show["description"]), source_link=action(show["source_url"], show["source_name"]), episode_groups="\n".join(group_html))
-    pages = {"radio/index.html": document(show["title"] + " — radio archive | zree", show["description"], body)}
+    pages = {"radio/index.html": document(show["title"] + " — radio archive | zree", show["description"], body, "/radio/", show["image"])}
 
     for index, item in enumerate(episodes):
         artwork = item["image"] or show["image"]
@@ -196,7 +202,7 @@ def render(catalog, templates=TEMPLATES):
                 neighbors.append(f'<a href="/radio/{other["slug"]}/"><span class="meta muted">{label}</span><span>{escape(other["title"])}</span><span aria-hidden="true">↗</span></a>')
         episode_navigation = '<nav class="episode-pagination" aria-label="More episodes">' + ''.join(neighbors) + '</nav>' if neighbors else ''
         body = template("episode.html", artwork=visual, show_title=escape(show["title"]), episode_title=escape(item["title"]), metadata=metadata, player=player, description=paragraphs(item["description"]), tracklist_title="Tracklist" if complete else "Selected tracks", tracklist_note=note, tracklist=tracklist, credits=credits, episode_navigation=episode_navigation)
-        pages[f'radio/{item["slug"]}/index.html'] = document(item["title"] + " — " + show["title"] + " | zree", item["description"] or show["description"], body)
+        pages[f'radio/{item["slug"]}/index.html'] = document(item["title"] + " — " + show["title"] + " | zree", item["description"] or show["description"], body, f'/radio/{item["slug"]}/', artwork)
     return pages
 
 

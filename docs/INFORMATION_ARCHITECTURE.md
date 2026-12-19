@@ -9,14 +9,14 @@ confirmed artist-supplied metadata and tracklist rather than mockup content.
 | Section | Proposed route | Purpose |
 | --- | --- | --- |
 | Home | `/` | Introduction, selected work, chronological current activities |
-| Music | `/music/` | Productions, releases, DJ mixes, selected performances |
+| Music | `/music/` | Selected mixes and performances, with releases when supplied |
 | Radio | `/radio/` | Implemented Low End Depression episode archive |
 | Episode | `/radio/<episode-slug>/` | Implemented recording state, artwork, verified metadata, tracklist |
-| Instruments | `/instruments/` | Instrument designs, demonstrations, documentation |
+| Instruments | `/instruments/` | Playable comparisons and links to instrument documentation |
 | Projects | `/#projects` | Selected collaborations, linking to project detail pages |
 | Dead Reference | `/projects/dead-reference/` | Concept, zree's role and event archive |
-| About | `/about/` | Reserved artistic biography and press materials |
-| Contact | `/contact/` | Bookings, commissions, workshops, collaborations |
+| About | `/about/` | Artist biography and downloadable press copy |
+| Contact | `/#contact` | Bookings, commissions, workshops, collaborations |
 
 The wordmark provides the Home link. Use Music, Radio, Instruments, Projects,
 About, Contact as primary navigation, with a labelled mobile disclosure.

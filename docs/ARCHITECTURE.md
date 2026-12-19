@@ -5,7 +5,7 @@
 The implementation includes the static homepage, the Low End Depression archive
 at `/radio/`, individual episodes at `/radio/<slug>/`, and the Dead Reference
 project at `/projects/dead-reference/`. Music, Instruments, Projects, About,
-and Contact remain homepage sections. Radio navigation opens the
+and Contact retain homepage anchors. Music, Instruments and About also have dedicated pages. Radio navigation opens the
 archive, with ordinary links between pages and back to the homepage.
 
 Keep the existing static delivery for this increment. HTML contains all essential
@@ -36,6 +36,14 @@ no build step. A future Astro or TypeScript migration remains a separate decisio
 - Academic URLs, media paths, downloads and `CNAME` are preserved. Existing homepage fragments `#one` through `#four` resolve to the
   historical archive when JavaScript is available. The archive is also linked
   from the footer, including without JavaScript.
+
+## Artist pages
+
+`scripts/portfolio.py` combines the shared layout and page templates under
+`templates/portfolio/` with the music catalog, radio metadata and press text.
+Run `make radio portfolio` after source changes. The checked-in HTML is usable
+without JavaScript. The artist pages use local media and `assets/css/portfolio.css`.
+The original WAV files are shared with the academic archive.
 
 ## Archive and browser policy
 

@@ -63,6 +63,11 @@ def preview_handler(directory: Path, private_artwork: Path | None):
         def __init__(self, *args, **kwargs):
             super().__init__(*args, directory=str(directory), **kwargs)
 
+        def end_headers(self):
+            # The preview should always reflect edits to local CSS, JS and media.
+            self.send_header("Cache-Control", "no-store")
+            super().end_headers()
+
         def send_head(self):
             path = urlsplit(self.path).path
             module_available = private_artwork is not None and private_artwork.is_file()
@@ -92,7 +97,6 @@ def preview_handler(directory: Path, private_artwork: Path | None):
             self.send_response(200)
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(content)))
-            self.send_header("Cache-Control", "no-store")
             self.end_headers()
             return BytesIO(content)
 

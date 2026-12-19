@@ -6,9 +6,9 @@ import unittest
 from urllib.parse import unquote, urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-ORIGIN = "https://site.invalid/"
-PAGES = sorted([*ROOT.glob("*.html"), *(ROOT / "radio").rglob("*.html"),
-                *(ROOT / "projects").rglob("*.html"), *(ROOT / "download").rglob("*.html")])
+ORIGIN = "https://" + (ROOT / "CNAME").read_text().strip() + "/"
+PAGES = sorted([*ROOT.glob("*.html"), *(p for section in ("radio", "projects", "download", "music", "instruments", "about")
+                                         for p in (ROOT / section).rglob("*.html"))])
 
 
 class Page(HTMLParser):
@@ -44,7 +44,7 @@ class SiteTests(unittest.TestCase):
                     self.assertFalse(any(k.startswith("on") or k == "style" for k in attrs))
                     if tag == "script":
                         self.assertEqual(policy.get("script-src"), ["'self'"])
-                        self.assertIn(attrs.get("src"), ("assets/js/zree.js", "/assets/js/zree.js", "/assets/js/archive.js"))
+                        self.assertIn(urlsplit(attrs["src"]).path, ("assets/js/zree.js", "/assets/js/zree.js", "/assets/js/archive.js"))
                     if "data-embed" in attrs:
                         self.assertTrue(attrs["data-embed"].startswith("https://www.youtube-nocookie.com/embed/"))
                         self.assertEqual(policy["frame-src"], ["https://www.youtube-nocookie.com"])
@@ -59,7 +59,7 @@ class SiteTests(unittest.TestCase):
                         continue
                     url = urlsplit(urljoin(ORIGIN + path.as_posix(), attrs[key]))
                     with self.subTest(page=path, link=attrs[key]):
-                        if url.netloc != "site.invalid":
+                        if url.netloc != urlsplit(ORIGIN).netloc:
                             if tag == "a":
                                 self.assertIn(url.scheme, ("https", "http", "mailto", "tel"))
                             else:
@@ -74,6 +74,22 @@ class SiteTests(unittest.TestCase):
                         self.assertTrue((ROOT / target).is_file(), target)
                         if url.fragment and target in self.pages:
                             self.assertIn(unquote(url.fragment), {a.get("id") for _, a in self.pages[target]})
+
+    def test_artist_page_metadata(self):
+        for path, tags in self.pages.items():
+            if path.name != "index.html":
+                continue
+            with self.subTest(path=path):
+                expected = ORIGIN + path.as_posix().removesuffix("index.html")
+                canonical = [a["href"] for t, a in tags if t == "link" and a.get("rel") == "canonical"]
+                self.assertEqual(canonical, [expected])
+                meta = {a["property"]: a["content"] for t, a in tags if t == "meta" and "property" in a}
+                self.assertEqual(meta["og:url"], expected)
+                self.assertTrue(meta["og:image:alt"])
+                image = urlsplit(meta["og:image"])
+                self.assertEqual(image.scheme, "https")
+                if image.netloc == urlsplit(ORIGIN).netloc:
+                    self.assertTrue((ROOT / unquote(image.path).lstrip("/")).is_file())
 
     def test_archive_media(self):
         clips = []

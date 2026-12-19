@@ -1,5 +1,15 @@
 "use strict";
 
+// A/B listening: starting a sample pauses the previous one without rewinding it.
+const samples = document.querySelectorAll(".samples audio");
+for (const sample of samples) {
+    sample.addEventListener("play", () => {
+        for (const other of samples) {
+            if (other !== sample && !other.paused) other.pause();
+        }
+    });
+}
+
 // Old academic navigation continues to resolve to the preserved historical site.
 const legacyFragments = new Set(["#one", "#two", "#three", "#four"]);
 const isHomepage = document.body.dataset.page === "home";
