@@ -77,7 +77,10 @@ The artist's public [Mixcloud profile](https://www.mixcloud.com/zreehun/)
 and the two Dead Reference programmes supply the music and biography context.
 
 Run `make radio portfolio` and `make check`. Review the generated artist pages
-at /music/, /instruments/ and /about/ before committing.
+at /, /music/, /instruments/, /projects/ and /about/ before committing.
+Edit the homepage in `templates/portfolio/home.html` and the project index in
+`templates/portfolio/projects.html`. The homepage lists the three newest dated
+performances, productions and radio episodes across both catalogs.
 
 Instrument sample labels and local WAV paths live in `samples.json`.
 The portfolio generator reads WAV headers to display durations without loading

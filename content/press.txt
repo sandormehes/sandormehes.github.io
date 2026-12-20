@@ -7,9 +7,9 @@ zree is an electronic musician, DJ and instrument designer. His sets move betwee
 
 Artist biography
 
-zree works with low frequencies, broken rhythms and the space between sounds. His DJ sets draw on the UK hardcore continuum, moving from the weight of dub to the quick shifts of jungle and the silences in grime.
+zree is an electronic musician, DJ and instrument designer. His DJ sets draw on the UK hardcore continuum, moving from the weight of dub to the quick shifts of jungle and the silences in grime.
 
-On Low End Depression, his show on Lahmacun Radio, he follows a mood across genres. In Budapest, he co-curates Dead Reference, bringing live electronics and DJ sets into the same room.
+On Low End Depression, his show on Lahmacun Radio, a single mood can carry a set from dancehall into ambient music. In Budapest, he co-curates Dead Reference, a series of nights pairing live electronics with DJ sets.
 
 His instrument design starts with physical gestures. A player can bow a string, scrape it or tap the board beneath it. Sensors carry those gestures into a computer model, where a change to the bridge can turn a ringing note into a rattle.
 

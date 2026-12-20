@@ -1,27 +1,7 @@
-.folio { min-height: calc(100svh - 212px); overflow-wrap: anywhere; }
-.folio-heading {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 64px;
-    align-items: baseline;
-    padding-block: 64px 96px;
-    border-bottom: 1px solid var(--color-rule);
-}
-.folio h1, .mix h3 {
-    margin: 0;
-    font-size: var(--text-title);
-    font-weight: 400;
-    line-height: 1.25;
-    letter-spacing: -0.025em;
-}
-.folio .editorial-section:last-child { border-bottom: 0; }
+.mix h3 { margin: 0; font-weight: var(--weight-regular); letter-spacing: -0.015em; }
 .folio-links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 24px; }
-.mix { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 40px; }
-.mix + .mix { border-top: 1px solid var(--color-rule); margin-top: 48px; padding-top: 48px; }
-.mix > div:only-child { grid-column: 1 / -1; }
-.mix img { width: 100%; aspect-ratio: 1; object-fit: contain; filter: grayscale(1); }
-.mix h3 { margin-block: 12px; }
-.mix h3 + p { font-size: var(--text-nav); margin-bottom: 18px; }
+.mix + .mix { border-top: 1px solid var(--color-rule); margin-top: 40px; padding-top: 40px; }
+.mix h3 { font-size: var(--text-section); line-height: 1.4; margin-bottom: 12px; }
 .mix + .folio-links { margin-top: 40px; border-top: 1px solid var(--color-rule); padding-top: 16px; }
 .dates { list-style: none; margin: 0; padding: 0; }
 .dates a {
@@ -46,20 +26,11 @@
 .instrument-photo + p, p + .samples { margin-top: 32px; }
 .bio > p:first-child { font-size: var(--text-intro); line-height: 1.55; }
 .bio > p + p { margin-top: 24px; }
-@media (min-width: 960px) {
-    .mix img { grid-column: 1; grid-row: 1; }
-    .mix > div:not(:only-child) { grid-column: 2; grid-row: 1; }
-}
 @media (max-width: 959px) {
-    .folio-heading { gap: 32px; }
-    .mix, .samples { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-    .mix img { max-width: 280px; }
+    .samples { grid-template-columns: minmax(0, 1fr); gap: 24px; }
     .dates a { grid-template-columns: minmax(0, 1fr) auto; }
     .dates time { grid-column: 1 / -1; }
 }
 @media (max-width: 639px) {
-    .folio-heading { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 32px 48px; }
-    .folio h1, .mix h3 { font-size: 1.5rem; }
-    .mix img { max-width: 100%; }
     .folio-links { column-gap: 20px; }
 }

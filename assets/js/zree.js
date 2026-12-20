@@ -10,12 +10,21 @@ for (const sample of samples) {
     });
 }
 
-// Old academic navigation continues to resolve to the preserved historical site.
-const legacyFragments = new Set(["#one", "#two", "#three", "#four"]);
-const isHomepage = document.body.dataset.page === "home";
-if (isHomepage && legacyFragments.has(window.location.hash)) {
-    window.location.replace(`archive.html${window.location.hash}`);
-} else {
+// Keep old bookmarks working after sections move to dedicated pages.
+function redirectOldSection() {
+    if (document.body.dataset.page !== "home") return false;
+    const hash = window.location.hash;
+    if (["#one", "#two", "#three", "#four"].includes(hash)) {
+        window.location.replace(`archive.html${hash}`);
+    } else if (["#music", "#radio", "#instruments", "#projects", "#about"].includes(hash)) {
+        window.location.replace(document.getElementById(hash.slice(1)).href);
+    } else {
+        return false;
+    }
+    return true;
+}
+
+if (!redirectOldSection()) {
     const header = document.querySelector(".site-header");
     const menuButton = document.querySelector(".menu-toggle");
     const navigation = document.querySelector("#site-nav");
@@ -69,10 +78,7 @@ if (isHomepage && legacyFragments.has(window.location.hash)) {
     });
 
     window.addEventListener("hashchange", () => {
-        if (isHomepage && legacyFragments.has(window.location.hash)) {
-            window.location.replace(`archive.html${window.location.hash}`);
-            return;
-        }
+        if (redirectOldSection()) return;
         markCurrentSection(window.location.hash);
     });
 

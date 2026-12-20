@@ -15,7 +15,35 @@ class PortfolioTests(unittest.TestCase):
                 tags = Page(path).tags
                 self.assertEqual(sum(t == "h1" for t, _ in tags), 1)
                 self.assertEqual([a["href"] for t, a in tags if t == "a" and "aria-current" in a],
-                                 [f"/{path.parent.name}/"])
+                                 [] if path.parent == portfolio.ROOT else [f"/{path.parent.name}/"])
+
+    def test_homepage_combines_dated_activity_across_catalogs(self):
+        data = {
+            "performances": [{"date": "2026-01-03", "title": "Gig", "url": "/music/"},
+                             {"date": "2026-01-01", "title": "Older", "url": "/music/"}],
+            "productions": [{"date": "2026-01-02", "title": "Record", "url": "/music/"}],
+        }
+        catalog = {
+            "show": {"title": "Show", "source_name": "Station"},
+            "episodes": [{"date": None}, {"date": "2026-01-04", "slug": "one", "title": "A & B"}],
+        }
+        result = portfolio.latest_activity(data, catalog)
+        self.assertEqual(result.count("<li>"), 3)
+        self.assertIn('href="/radio/one/"', result)
+        self.assertLess(result.index("A &amp; B"), result.index("Gig"))
+        self.assertLess(result.index("Gig"), result.index("Record"))
+        self.assertNotIn("Older", result)
+
+    def test_main_navigation_destinations(self):
+        for path in [portfolio.ROOT / "index.html", *portfolio.ROOT.glob("*/index.html"),
+                     *portfolio.ROOT.glob("projects/*/index.html"), *portfolio.ROOT.glob("radio/*/index.html")]:
+            with self.subTest(path=path):
+                tags = Page(path).tags
+                start = next(i for i, (_, attrs) in enumerate(tags) if attrs.get("id") == "site-nav")
+                links = [attrs["href"] for tag, attrs in tags[start:] if tag == "a"][:6]
+                if path.parent == portfolio.ROOT:
+                    links = ["/" + link if link.startswith("#") else link for link in links]
+                self.assertEqual(links, ["/music/", "/radio/", "/instruments/", "/projects/", "/about/", "/#contact"])
 
     def test_sitemap_covers_the_artist_pages(self):
         tree = ET.fromstring(portfolio.sitemap())
@@ -41,6 +69,21 @@ class PortfolioTests(unittest.TestCase):
         data["productions"][0]["url"] = "javascript:void(0)"
         with self.assertRaises(ValueError):
             portfolio.music_body(data, {"episodes": []})
+
+    def test_published_pages_keep_private_artwork_out(self):
+        for path, html in portfolio.render():
+            with self.subTest(page=path):
+                self.assertNotIn("/__private__/", html)
+                self.assertEqual("data-artwork-slot" in html,
+                                 path.parent.name in {"music", "instruments", "projects"})
+
+    def test_booking_address_matches_press_copy(self):
+        press = (portfolio.ROOT / "content/press.txt").read_text(encoding="utf-8")
+        for path in ("index.html", "about/index.html"):
+            tags = Page(portfolio.ROOT / path).tags
+            emails = [a["href"][7:] for t, a in tags if t == "a" and a["href"].startswith("mailto:")]
+            self.assertEqual(len(emails), 1)
+            self.assertIn(emails[0], press.splitlines())
 
     def test_instrument_clips_have_names_and_local_sources(self):
         tags = Page(portfolio.ROOT / "instruments/index.html").tags

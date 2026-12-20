@@ -4,9 +4,8 @@
 
 The implementation includes the static homepage, the Low End Depression archive
 at `/radio/`, individual episodes at `/radio/<slug>/`, and the Dead Reference
-project at `/projects/dead-reference/`. Music, Instruments, Projects, About,
-and Contact retain homepage anchors. Music, Instruments and About also have dedicated pages. Radio navigation opens the
-archive, with ordinary links between pages and back to the homepage.
+project at `/projects/dead-reference/`. Music, Radio, Instruments, Projects and
+About each have a dedicated page. Contact remains at `/#contact`.
 
 Keep the existing static delivery for this increment. HTML contains all essential
 content and navigation, native CSS uses `docs/design-tokens.css`, and a small
@@ -17,7 +16,7 @@ no build step. A future Astro or TypeScript migration remains a separate decisio
 
 ## Files and boundaries
 
-- `index.html`: the new artist homepage.
+- `index.html`: generated from `templates/portfolio/home.html` by `make portfolio`.
 - `assets/css/zree.css`: the new layout and component styling.
 - `assets/js/zree.js`: progressive navigation enhancements.
 - `docs/design-tokens.css`: shared design values.
@@ -30,7 +29,7 @@ no build step. A future Astro or TypeScript migration remains a separate decisio
 - `assets/css/radio.css`: radio archive, artwork, metadata, native audio, and
   tracklist layouts using the same design tokens.
 - `projects/dead-reference/index.html`: static project introduction and event archive,
-  linked from the homepage Projects section.
+  linked from `/projects/` and dated activity entries.
 - `assets/css/dead-reference.css`: isolated project layout using shared design tokens.
 - `archive.html`: the previous homepage, labelled as a historical archive.
 - Academic URLs, media paths, downloads and `CNAME` are preserved. Existing homepage fragments `#one` through `#four` resolve to the
@@ -73,7 +72,8 @@ fallback. It can render without JavaScript, canvas, or private files.
 
 The reviewed computational surface remains outside Git at
 `../sandormehes-private/artwork/hero.js`. The local preview can inject this one
-module into the homepage or radio episode response in memory. It does not modify the source HTML,
+module into the homepage, eligible radio episodes and the marked headers on
+Music, Radio, Instruments, Projects and Dead Reference in memory. It does not modify the source HTML,
 create symlinks, or copy artwork into the checkout. The module supplies its own
 canvas, pause control, reduced-motion handling, and visibility lifecycle.
 

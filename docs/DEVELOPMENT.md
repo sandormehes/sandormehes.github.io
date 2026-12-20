@@ -141,8 +141,9 @@ both computers. Without it, the site uses an already-published archive image.
 The same optional module can appear on radio episode pages with artwork slots,
 when neither published episode nor show artwork exists. Published artwork takes
 priority on episode pages.
-The radio archive itself does not request it. Public mode disables private artwork
-on both the homepage and episode pages.
+Music, the radio archive, Instruments, Projects and Dead Reference also accept an optional
+decorative canvas. Compatible modules append it to the element marked
+`data-artwork-slot`. Public mode disables private artwork on every page.
 
 For a custom private location, use `make setup PRIVATE_DIR="/path/to/private-work"`
 and `make serve PRIVATE_DIR="/path/to/private-work"`. To inspect the exact tracked
@@ -219,7 +220,9 @@ explicit fetch and remote-verification commands above when checking synchronizat
 
 `make test` uses Python's standard-library test runner to check optional-artwork
 isolation, unchanged source files, private endpoint boundaries, and HTTP HEAD
-responses. It starts temporary loopback servers; no dependencies are installed.
+responses. It starts temporary loopback servers. When the OS denies binding a port,
+the tests use connected local sockets to exercise the handler. This fallback
+does not verify TCP binding. No dependencies are installed.
 
 ## Adding or editing radio episodes
 
@@ -227,7 +230,7 @@ Read `content/README.md` for the content format and current sources. Edit the
 catalog and templates, then run:
 
 ```sh
-make radio
+make radio portfolio
 make check
 make test
 make serve
@@ -235,7 +238,7 @@ make serve
 
 `make serve` renders radio pages before checking and starting the server. Review
 `http://127.0.0.1:8000/radio/` and the affected episode at desktop/mobile sizes.
-Stage the catalog, templates, and regenerated HTML together using explicit paths.
+Stage the catalog, templates, sitemap, and regenerated HTML including the homepage together using explicit paths.
 Both computers reproduce the same pages using the pinned Python version; rendering
 does not make network requests or download audio or artwork.
 

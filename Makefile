@@ -9,7 +9,7 @@ help:
 	@echo "make check  - check Python, whitespace, radio output and static site policies"
 	@echo "make test   - verify radio publishing and preview artwork isolation"
 	@echo "make radio  - render the radio archive and episode pages"
-	@echo "make portfolio - render Music, Instruments and About"
+	@echo "make portfolio - render Home, Music, Instruments, Projects and About"
 	@echo "make serve  - preview at http://127.0.0.1:8000 (PORT=8001 to override)"
 	@echo "make serve-public - preview with the published artwork fallback"
 	@echo "make status - show the current branch, tracking, and remotes"

@@ -63,6 +63,16 @@ limited to 60–68 characters per line.
 Breakpoints are driven by readable content; verify 390px mobile and 1440px desktop
 first, then intermediate widths and 200% zoom.
 
+## Artist page layout
+
+Use the shared `page-heading` and `editorial-section` grid for artist subpages.
+Place the title and section labels on the left and the introduction and content
+on the right. Optional decorative canvases span both columns below the introduction.
+About uses the same grid without a canvas. Detail pages share a back link and
+`detail-heading`. Keep square episode covers in the content grid alongside
+playback details. On narrow screens the listening link precedes the cover.
+The homepage keeps its asymmetric hero and the historical pages keep their layout.
+
 ## Navigation and actions
 
 The wordmark links home. The main navigation is Music, Radio, Instruments,

@@ -1,11 +1,16 @@
-        <header class="radio-intro">
-            <span class="meta muted">Radio / archive</span>
-            <h1>$show_title</h1>
-            <p>$show_description</p>
-            $source_link
+        <header class="page-heading" data-artwork-slot>
+            <h1>Radio</h1>
+            <p class="intro">$show_title<br><span class="muted">$station</span></p>
         </header>
         $episode_groups
-        <div class="radio-afterword">
-            <p class="muted">A continuing collection.<br>Listen, return, discover.</p>
-            <a class="text-action" href="/about/">About zree <span aria-hidden="true">↗</span></a>
-        </div>
+        <section class="editorial-section" aria-labelledby="show-title">
+            <div class="section-label">
+                <h2 id="show-title">$show_title</h2>
+                $source_link
+            </div>
+            <div class="section-content reading-width">
+                <p class="intro">Low end depression for troubled times.</p>
+                <p>$show_description</p>
+                <a class="text-action" href="/music/#performances">Selected performances <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>

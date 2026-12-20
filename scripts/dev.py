@@ -78,7 +78,9 @@ def preview_handler(directory: Path, private_artwork: Path | None):
                 content = private_artwork.read_bytes()
                 content_type = "text/javascript; charset=utf-8"
             elif module_available and (
-                path in ("/", "/index.html") or
+                path in ("/", "/index.html", "/music/", "/music/index.html",
+                         "/instruments/", "/instruments/index.html", "/projects/", "/projects/index.html",
+                         "/projects/dead-reference/", "/projects/dead-reference/index.html") or
                 path.startswith("/radio/") and (path.endswith("/") or path.endswith("/index.html"))
             ):
                 page = directory / "index.html" if path in ("/", "/index.html") else Path(self.translate_path(path))
@@ -87,7 +89,8 @@ def preview_handler(directory: Path, private_artwork: Path | None):
                 if not page.is_file() or not page.resolve().is_relative_to(directory.resolve()):
                     return super().send_head()
                 content = page.read_bytes()
-                if path.startswith("/radio/") and b" data-artwork>" not in content:
+                if (path not in ("/", "/index.html") and b" data-artwork>" not in content
+                        and b" data-artwork-slot>" not in content):
                     return super().send_head()
                 script = b'<script type="module" src="/__private__/hero.js"></script>\n'
                 content = content.replace(b"</body>", script + b"</body>", 1)

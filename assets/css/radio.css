@@ -1,23 +1,21 @@
-.radio-main { min-height: calc(100svh - 212px); }
-.radio-intro { max-width: 680px; padding-top: 64px; margin-bottom: 96px; }
-.radio-intro h1, .episode-copy h1 { margin-top: 24px; font-size: var(--text-title); line-height: 1.25; letter-spacing: -0.025em; }
-.radio-intro > p { max-width: 48ch; margin-top: 24px; color: var(--color-muted); }
-.radio-intro > .text-action { margin-top: 24px; }
-.archive-year { display: grid; grid-template-columns: 1fr 8fr; gap: 48px; margin-bottom: 64px; }
-.archive-year > h2 { padding-top: 28px; }
-.episode-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--color-rule); }
-.episode-row { display: grid; grid-template-columns: 2fr 5fr 1fr auto; align-items: center; gap: 24px; min-height: 112px; padding-block: 28px; border-bottom: 1px solid var(--color-rule); }
-.episode-name { font-size: 17px; line-height: 1.5; }
+.episode-list { margin: 0; padding: 0; list-style: none; }
+.episode-row { display: grid; grid-template-columns: 14ch minmax(0, 1fr) auto auto; align-items: baseline; min-height: 44px; gap: 24px; padding-block: 24px; border-bottom: 1px solid var(--color-rule); }
+.episode-name { font-size: var(--text-body); line-height: 1.5; }
 .radio-empty { border-block: 1px solid var(--color-rule); padding-block: 48px; color: var(--color-muted); }
-.radio-afterword { display: flex; justify-content: space-between; align-items: start; gap: 32px; margin-block: 64px 112px; font-size: 14px; }
-.back-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 32px; color: var(--color-muted); }
-.episode-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 96px; margin-block: 48px 112px; }
-.episode-artwork { position: relative; aspect-ratio: 1; background: var(--color-surface); min-width: 0; }
-.episode-artwork .hero-fallback, .episode-artwork canvas { display: block; width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; filter: grayscale(1); opacity: 1; }
-.episode-artwork .artwork-caption { top: 100%; bottom: auto; right: 0; left: 0; padding-top: 12px; justify-content: space-between; flex-wrap: wrap; }
-.artwork-empty { display: grid !important; place-content: center; padding: 32px; text-align: center; font-size: var(--text-section); color: var(--color-muted); }
-.episode-copy { padding-top: 24px; min-width: 0; }
-.episode-meta { display: flex; flex-wrap: wrap; gap: 24px 40px; margin: 32px 0 0; font: 400 var(--text-meta)/1.5 var(--font-meta); }
+.episode-artwork { grid-column: 1; grid-row: 1; min-width: 0; align-self: start; }
+.episode-artwork .hero-fallback, .episode-artwork canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; filter: grayscale(1); opacity: 1; }
+.episode-artwork .artwork-caption {
+    position: static;
+    justify-content: space-between;
+    padding-top: 12px;
+    max-width: 100%;
+    flex-wrap: wrap;
+}
+.episode-list li:first-child a { padding-top: 0; }
+.episode-list li:last-child a, .tracklist li:last-child { padding-bottom: 0; border-bottom: 0; }
+.radio-episode:last-child > :last-child { border-bottom: 0; }
+.episode-artwork .artwork-empty:not([hidden]) { display: grid; place-content: center; padding: 32px; text-align: center; font-size: var(--text-section); color: var(--color-muted); }
+.episode-meta { display: flex; flex-wrap: wrap; gap: 24px 40px; margin: 0; font: 400 var(--text-meta)/1.5 var(--font-meta); }
 .episode-meta dt { margin-bottom: 8px; color: var(--color-muted); }
 .episode-meta dd { margin: 0; }
 .audio-region { margin-block: 32px; padding-block: 24px; border-block: 1px solid var(--color-rule); }
@@ -26,7 +24,6 @@
 .audio-unavailable { margin-top: 16px; color: var(--color-muted); font-size: 14px; }
 .episode-description { max-width: 55ch; color: var(--color-muted); font-size: 14px; }
 .episode-description p + p { margin-top: 16px; }
-.tracklist-section { display: grid; grid-template-columns: 1fr 2fr; gap: 64px; margin-bottom: 96px; }
 .tracklist-content { min-width: 0; }
 .tracklist { margin: 0; padding: 0; list-style: none; }
 .tracklist li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: baseline; padding-block: 22px; border-bottom: 1px solid var(--color-rule); font-size: 14px; overflow-wrap: anywhere; }
@@ -36,39 +33,18 @@
 .tracklist li:first-child { padding-top: 0; }
 .track-credit { max-width: 26ch; text-align: right; }
 .tracklist-content > .text-action { margin-top: 24px; }
-.episode-credits { margin-block: 64px; padding-top: 32px; border-top: 1px solid var(--color-rule); }
-.episode-credits p { margin-top: 24px; max-width: 65ch; color: var(--color-muted); }
-.episode-pagination { display: flex; justify-content: space-between; gap: 48px; border-top: 1px solid var(--color-rule); padding-block: 32px 64px; }
+.episode-pagination { display: flex; justify-content: space-between; gap: 48px; padding-block: 32px 64px; }
 .episode-pagination a { display: grid; grid-template-columns: 1fr auto; gap: 12px 24px; max-width: 46%; min-height: 44px; }
 .episode-pagination a > span:first-child { grid-column: 1; }
 .episode-pagination a > span:nth-child(2) { grid-column: 1; font-size: 15px; }
 .episode-pagination a > span:last-child { grid-column: 2; grid-row: 1 / 3; align-self: center; }
 @media (max-width: 959px) {
-    .archive-year { grid-template-columns: 1fr 8fr; gap: 24px; }
-    .episode-row { grid-template-columns: 2fr 5fr auto; gap: 20px; }
+    .episode-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; }
+    .episode-row > :first-child { grid-column: 1 / -1; }
     .episode-length { display: none; }
-    .episode-layout { gap: 48px; }
-    .tracklist-section { gap: 32px; }
 }
 @media (max-width: 639px) {
-    .radio-main { min-height: calc(100svh - 192px); }
-    .radio-intro { padding-top: 40px; margin-bottom: 64px; }
-    .radio-intro h1, .episode-copy h1 { margin-top: 20px; }
-    .radio-intro > p { margin-top: 20px; }
-    .archive-year { display: block; margin-bottom: 48px; }
-    .archive-year > h2 { padding: 0 0 20px; }
-    .episode-row { grid-template-columns: 1fr auto; gap: 14px; min-height: 120px; padding-block: 24px; }
-    .episode-row > :first-child { grid-column: 1; grid-row: 1; }
-    .episode-name { grid-column: 1; grid-row: 2; font-size: 16px; }
-    .episode-row > :last-child { grid-column: 2; grid-row: 1 / 3; }
-    .radio-afterword { display: block; margin-block: 40px 72px; }
-    .radio-afterword > a { margin-top: 24px; }
-    .back-link { margin-top: 12px; }
-    .episode-layout { display: flex; flex-direction: column; gap: 72px; margin-block: 32px 64px; }
-    .episode-artwork { width: 100%; }
-    .episode-artwork .artwork-caption { gap: 4px 16px; }
-    .episode-copy { padding-top: 0; }
-    .tracklist-section { display: block; margin-bottom: 64px; }
+    .episode-artwork { width: 100%; margin-top: 28px; }
     .tracklist li { grid-template-columns: minmax(0, 1fr); }
     .tracklist.complete li { grid-template-columns: 24px minmax(0, 1fr); gap: 8px 16px; }
     .tracklist.complete li.no-credit { grid-template-columns: 24px minmax(0, 1fr); }

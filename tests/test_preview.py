@@ -1,12 +1,15 @@
 """The local artwork preview must not leak other private files or change source."""
 
 from contextlib import contextmanager
+from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
 from pathlib import Path
+import socket
 import sys
 from tempfile import TemporaryDirectory
 from threading import Thread
 import unittest
+from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -34,7 +37,14 @@ class PreviewTests(unittest.TestCase):
     def server(self, artwork):
         handler = preview_handler(self.site, artwork)
         handler.log_message = lambda *args: None
-        server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        try:
+            server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        except PermissionError:
+            # Restricted environments can exercise the same HTTP handler without
+            # binding a TCP port. Keep the normal loopback path on CI.
+            with self.socket_pair_server(handler) as base:
+                yield base
+            return
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
@@ -43,6 +53,30 @@ class PreviewTests(unittest.TestCase):
             server.shutdown()
             server.server_close()
             thread.join(timeout=3)
+
+    @contextmanager
+    def socket_pair_server(self, handler):
+        threads = []
+
+        def connect(connection):
+            client, peer = socket.socketpair()
+            connection.sock = client
+
+            def respond():
+                with peer:
+                    handler(peer, ("127.0.0.1", 0), None)
+
+            thread = Thread(target=respond, daemon=True)
+            threads.append(thread)
+            thread.start()
+
+        try:
+            with patch.object(HTTPConnection, "connect", connect):
+                yield "http://127.0.0.1:8000"
+        finally:
+            for thread in threads:
+                thread.join(timeout=3)
+                self.assertFalse(thread.is_alive())
 
     def test_artwork_is_optional_and_source_is_unchanged(self):
         for artwork in (None, self.private / "missing.js"):
@@ -78,6 +112,23 @@ class PreviewTests(unittest.TestCase):
                 self.assertEqual(response.read(), b"Historical content")
         self.assertEqual((self.site / "index.html").read_bytes(), self.page)
         self.assertEqual(sorted(path.name for path in self.site.iterdir()), ["archive.html", "index.html"])
+
+    def test_section_artwork_requires_allowed_route_and_slot(self):
+        for route in ("radio", "music", "instruments", "projects", "projects/dead-reference", "about"):
+            page = self.site / route / "index.html"
+            page.parent.mkdir(parents=True)
+            page.write_bytes(b"<body><header data-artwork-slot></header></body>")
+        with self.server(self.artwork) as base:
+            for route in ("radio", "music", "instruments", "projects", "projects/dead-reference", "about"):
+                for suffix in ("/", "/index.html"):
+                    with urlopen(f"{base}/{route}{suffix}") as response:
+                        self.assertEqual(b"/__private__/hero.js" in response.read(), route != "about")
+            (self.site / "instruments/index.html").write_bytes(self.page)
+            with urlopen(base + "/instruments/") as response:
+                self.assertEqual(response.read(), self.page)
+        with self.server(None) as base:
+            with urlopen(base + "/radio/") as response:
+                self.assertNotIn(b"/__private__/", response.read())
 
     def test_head_matches_get_without_a_body(self):
         with self.server(self.artwork) as base:

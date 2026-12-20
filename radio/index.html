@@ -21,9 +21,9 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/svg+xml" href="/assets/zree.svg">
     <link rel="stylesheet" href="/docs/design-tokens.css">
-    <link rel="stylesheet" href="/assets/css/zree.css?v=3">
-    <link rel="stylesheet" href="/assets/css/radio.css">
-    <script src="/assets/js/zree.js?v=2" defer></script>
+    <link rel="stylesheet" href="/assets/css/zree.css?v=6">
+    <link rel="stylesheet" href="/assets/css/radio.css?v=3">
+    <script src="/assets/js/zree.js?v=3" defer></script>
 </head>
 <body data-page="radio">
     <a class="skip-link" href="#content">Skip to content</a>
@@ -36,23 +36,28 @@
             <a href="/music/">Music</a>
             <a href="/radio/" aria-current="page">Radio</a>
             <a href="/instruments/">Instruments</a>
-            <a href="/#projects">Projects</a>
+            <a href="/projects/">Projects</a>
             <a href="/about/">About</a>
             <a href="/#contact">Contact</a>
         </nav>
     </header>
-    <main id="content" class="shell radio-main" tabindex="-1">
-        <header class="radio-intro">
-            <span class="meta muted">Radio / archive</span>
-            <h1>Low End Depression</h1>
-            <p>Bass music, ambient, dub and experimental electronics. Selected by zree.</p>
-            <a class="text-action" href="https://www.lahmacun.hu/shows/low-end-depression">Lahmacun Radio <span aria-hidden="true">↗</span></a>
+    <main id="content" class="shell artist-page" tabindex="-1">
+        <header class="page-heading" data-artwork-slot>
+            <h1>Radio</h1>
+            <p class="intro">Low End Depression<br><span class="muted">Lahmacun Radio</span></p>
         </header>
-        <section class="archive-year" aria-labelledby="year-2026"><h2 id="year-2026" class="meta muted">2026</h2><ul class="episode-list"><li><a class="episode-row" href="/radio/test-tone/"><time class="meta muted" datetime="2026-12-01">01 Dec 2026</time><span class="episode-name">Test Tone</span><span class="meta muted episode-length">1:37:35</span><span aria-hidden="true">↗</span></a></li></ul></section>
-        <div class="radio-afterword">
-            <p class="muted">A continuing collection.<br>Listen, return, discover.</p>
-            <a class="text-action" href="/about/">About zree <span aria-hidden="true">↗</span></a>
-        </div>
+        <section class="editorial-section archive-year" aria-labelledby="year-2026"><h2 id="year-2026" class="section-label">2026</h2><ul class="episode-list"><li><a class="episode-row" href="/radio/test-tone/"><time class="meta muted" datetime="2026-12-01">01 Dec 2026</time><span class="episode-name">Test Tone</span><span class="meta muted episode-length">1:37:35</span><span aria-hidden="true">↗</span></a></li></ul></section>
+        <section class="editorial-section" aria-labelledby="show-title">
+            <div class="section-label">
+                <h2 id="show-title">Low End Depression</h2>
+                <a class="text-action" href="https://www.lahmacun.hu/shows/low-end-depression">Lahmacun Radio <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="section-content reading-width">
+                <p class="intro">Low end depression for troubled times.</p>
+                <p>Bass music, ambient, dub and experimental electronics. Selected by zree.</p>
+                <a class="text-action" href="/music/#performances">Selected performances <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
 
     </main>
     <footer class="site-footer shell">

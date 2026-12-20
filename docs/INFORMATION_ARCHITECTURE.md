@@ -1,19 +1,18 @@
 # zree — information architecture
 
-The homepage uses sections `#music`, `#instruments`, `#projects`, `#about`, and
-`#contact`, plus a radio feature linking to the archive. Radio is implemented at
-`/radio/`, with individual pages at `/radio/<slug>/`. These routes and navigation
-remain usable without JavaScript. The first entry is `/radio/test-tone/`, using
-confirmed artist-supplied metadata and tracklist rather than mockup content.
+The homepage introduces zree, shows the three newest dated entries and
+keeps Contact at `/#contact`. The other navigation items open dedicated pages.
+Old artist section hashes point to their navigation links and redirect with
+JavaScript. Direct links work without JavaScript.
 
-| Section | Proposed route | Purpose |
+| Section | Route | Purpose |
 | --- | --- | --- |
 | Home | `/` | Introduction, selected work, chronological current activities |
 | Music | `/music/` | Selected mixes and performances, with releases when supplied |
 | Radio | `/radio/` | Implemented Low End Depression episode archive |
 | Episode | `/radio/<episode-slug>/` | Implemented recording state, artwork, verified metadata, tracklist |
 | Instruments | `/instruments/` | Playable comparisons and links to instrument documentation |
-| Projects | `/#projects` | Selected collaborations, linking to project detail pages |
+| Projects | `/projects/` | Selected collaborations, linking to project detail pages |
 | Dead Reference | `/projects/dead-reference/` | Concept, zree's role and event archive |
 | About | `/about/` | Artist biography and downloadable press copy |
 | Contact | `/#contact` | Bookings, commissions, workshops, collaborations |
@@ -26,9 +25,9 @@ About, Contact as primary navigation, with a labelled mobile disclosure.
 1. Compact wordmark and navigation.
 2. Computational artwork, with short artist positioning in the same visual field.
 3. Listen and Bookings & collaborations actions.
-4. Latest verified Low End Depression episode and current activities.
-5. A curated selection of music, instruments, and projects as content is supplied.
-6. Quiet contact and credits footer.
+4. Latest activity across performances, releases and radio, newest first.
+5. Contact for bookings and collaborations.
+6. Footer with the historical archive link.
 
 Mobile preserves this semantic order. The artwork becomes a bounded composition
 rather than a desktop image cropped across text. The introduction and primary

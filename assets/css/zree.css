@@ -70,7 +70,8 @@ h2 { font-size: var(--text-section); line-height: 1.4; letter-spacing: -0.015em;
     width: min(100%, 112cqh);
     height: 100%;
 }
-.hero-art > img { height: calc(100% - 72px); }
+.hero-art canvas.artwork-frame { width: 100%; }
+.hero-art > img, .hero-art canvas.artwork-frame { height: calc(100% - 72px); }
 .artwork-caption {
     display: flex;
     align-items: center;
@@ -106,23 +107,41 @@ h2 { font-size: var(--text-section); line-height: 1.4; letter-spacing: -0.015em;
     text-underline-offset: 7px;
     text-decoration-thickness: 1px;
 }
-.activity-row {
-    display: grid;
-    grid-template-columns: 2fr 5fr 4fr auto;
-    align-items: center;
-    gap: 24px;
-    min-height: 94px;
-    border-block: 1px solid var(--color-rule);
-    font-size: 15px;
+#latest { border-top: 1px solid var(--color-rule); padding-block: 48px; }
+#latest .dates li:last-child a { border-bottom: 0; padding-bottom: 0; }
+.artist-page {
+    --column-gap: var(--space-16);
+    --section-space: var(--space-16);
+    min-height: calc(100svh - 212px);
+    overflow-wrap: anywhere;
 }
-.editorial-section {
+.page-heading, .editorial-section {
     display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 64px;
-    padding-block: 80px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--space-6) var(--column-gap, 64px);
+    padding-block: var(--section-space, 64px);
     border-bottom: 1px solid var(--color-rule);
     scroll-margin-top: 24px;
 }
+.page-heading { align-items: baseline; }
+.page-heading h1 { font-size: var(--text-title); line-height: 1.25; letter-spacing: -0.025em; }
+.page-heading > .intro { min-height: 2lh; max-width: 48ch; }
+.page-heading:has(> canvas) { padding-bottom: var(--space-8); }
+.page-heading > canvas {
+    grid-column: 1 / -1;
+    display: block;
+    width: 100%;
+    height: clamp(112px, 15vw, 196px);
+}
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: var(--space-4);
+    color: var(--color-muted);
+}
+.detail-heading { padding-top: var(--space-6); }
+.artist-page > .editorial-section:last-child { border-bottom: 0; }
 .section-label p { margin-top: 14px; }
 .section-content { min-width: 0; }
 .section-content > p + p { margin-top: 16px; }
@@ -150,12 +169,10 @@ h2 { font-size: var(--text-section); line-height: 1.4; letter-spacing: -0.015em;
     .site-header nav { gap: 18px; }
     .hero { min-height: 560px; }
     .hero-art { grid-column: 5 / -1; height: 510px; }
-    .hero-art > img { height: calc(100% - 64px); }
+    .hero-art > img, .hero-art canvas.artwork-frame { height: calc(100% - 64px); }
     .hero-copy { grid-column: 1 / 7; padding-bottom: 48px; }
     .artwork-caption { bottom: 0; gap: 16px; }
-    .activity-row { grid-template-columns: 1fr 3fr auto; }
-    .activity-note { display: none; }
-    .editorial-section { grid-template-columns: 1fr 2fr; gap: 32px; }
+    .shell { --column-gap: var(--space-8); }
 }
 @media (min-width: 640px) and (max-width: 760px) {
     .hero-art { grid-column: 6 / -1; height: 460px; }
@@ -172,18 +189,18 @@ h2 { font-size: var(--text-section); line-height: 1.4; letter-spacing: -0.015em;
     .hero { grid-template-columns: 1fr; gap: 24px; min-height: auto; }
     .hero-art { grid-column: 1; grid-row: 1; height: clamp(294px, 85vw, 430px); margin-inline: -12px; }
     .hero-art canvas { width: min(100%, 106cqh); left: 0; margin-inline: auto; }
-    .hero-art > img { height: calc(100% - 44px); }
+    .hero-art > img, .hero-art canvas.artwork-frame { height: calc(100% - 44px); }
     .artwork-caption { right: 12px; flex-wrap: wrap; max-width: calc(100% - 24px); gap: 4px 20px; font-size: 13px; }
     .hero-copy { grid-column: 1; grid-row: 2; padding-block: 16px 56px; }
     .hero-copy h1 { max-width: 29ch; }
     .desktop-break { display: none; }
     .hero-copy > p { margin-top: 12px; }
     .hero-actions { margin-top: 20px; gap: 0; }
-    .activity-row { grid-template-columns: 1fr auto; gap: 4px 16px; padding-block: 20px; min-height: 104px; }
-    .activity-row > span:first-child { grid-column: 1; }
-    .activity-row > span:nth-child(2) { grid-row: 2; font-size: 15px; }
-    .activity-row > span:last-child { grid-column: 2; grid-row: 1 / 3; }
-    .editorial-section { display: block; padding-block: 56px; }
+    .artist-page { --section-space: var(--space-12); min-height: calc(100svh - 192px); }
+    .page-heading { grid-template-columns: minmax(0, 1fr); padding-top: var(--space-8); row-gap: var(--space-4); }
+    .detail-heading { padding-top: var(--space-4); }
+    .back-link { margin-top: var(--space-2); }
+    .editorial-section { display: block; padding-block: var(--space-12); }
     .section-label { margin-bottom: 28px; }
     .section-label p { margin-top: 8px; }
     .work-list a { padding-block: 22px; }

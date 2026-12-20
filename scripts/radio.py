@@ -149,10 +149,10 @@ def render(catalog, templates=TEMPLATES):
             length = f'<span class="meta muted episode-length">{duration(item["duration_seconds"])}</span>' if item["duration_seconds"] else '<span class="episode-length" aria-hidden="true"></span>'
             rows.append(f'<li><a class="episode-row" href="/radio/{item["slug"]}/">{when}<span class="episode-name">{escape(item["title"])}</span>{length}<span aria-hidden="true">↗</span></a></li>')
         group_id = "year-" + year.lower()
-        group_html.append(f'<section class="archive-year" aria-labelledby="{group_id}"><h2 id="{group_id}" class="meta muted">{escape(year)}</h2><ul class="episode-list">{"".join(rows)}</ul></section>')
+        group_html.append(f'<section class="editorial-section archive-year" aria-labelledby="{group_id}"><h2 id="{group_id}" class="section-label">{escape(year)}</h2><ul class="episode-list">{"".join(rows)}</ul></section>')
     if not group_html:
         group_html.append('<section class="radio-empty" aria-label="Episode archive"><p>Episodes will appear here as recordings and details become available.</p></section>')
-    body = template("archive.html", show_title=escape(show["title"]), show_description=escape(show["description"]), source_link=action(show["source_url"], show["source_name"]), episode_groups="\n".join(group_html))
+    body = template("archive.html", show_title=escape(show["title"]), station=escape(show["source_name"]), show_description=escape(show["description"]), source_link=action(show["source_url"], show["source_name"]), episode_groups="\n".join(group_html))
     pages = {"radio/index.html": document(show["title"] + " — radio archive | zree", show["description"], body, "/radio/", show["image"])}
 
     for index, item in enumerate(episodes):
@@ -172,7 +172,6 @@ def render(catalog, templates=TEMPLATES):
             metadata.append(f'<div><dt>Broadcast</dt><dd><time datetime="{item["date"]}">{human_date(item["date"])}</time></dd></div>')
         if item["duration_seconds"]:
             metadata.append(f'<div><dt>Duration</dt><dd>{duration(item["duration_seconds"])}</dd></div>')
-        metadata.append(f'<div><dt>Station</dt><dd>{escape(show["source_name"])}</dd></div>')
         metadata = '<dl class="episode-meta">' + "".join(metadata) + '</dl>'
         player = ''
         if item["audio_url"]:
@@ -193,7 +192,7 @@ def render(catalog, templates=TEMPLATES):
         if item["tracklist_url"]:
             tracklist += action(item["tracklist_url"], "View the published tracklist")
         note = '<p class="meta muted">A selection from the episode; full tracklist unavailable.</p>' if tracks and not complete else ''
-        credits = f'<section class="episode-credits"><h2>Credits</h2>{paragraphs(item["credits"])}</section>' if item["credits"] else ''
+        credits = f'<section class="editorial-section"><h2 class="section-label">Credits</h2><div class="section-content reading-width">{paragraphs(item["credits"])}</div></section>' if item["credits"] else ''
         neighbors = []
         for offset, label in ((1, "Older episode"), (-1, "Newer episode")):
             neighbor = index + offset
@@ -201,7 +200,7 @@ def render(catalog, templates=TEMPLATES):
                 other = episodes[neighbor]
                 neighbors.append(f'<a href="/radio/{other["slug"]}/"><span class="meta muted">{label}</span><span>{escape(other["title"])}</span><span aria-hidden="true">↗</span></a>')
         episode_navigation = '<nav class="episode-pagination" aria-label="More episodes">' + ''.join(neighbors) + '</nav>' if neighbors else ''
-        body = template("episode.html", artwork=visual, show_title=escape(show["title"]), episode_title=escape(item["title"]), metadata=metadata, player=player, description=paragraphs(item["description"]), tracklist_title="Tracklist" if complete else "Selected tracks", tracklist_note=note, tracklist=tracklist, credits=credits, episode_navigation=episode_navigation)
+        body = template("episode.html", artwork=visual, show_title=escape(show["title"]), station=escape(show["source_name"]), episode_title=escape(item["title"]), metadata=metadata, player=player, description=paragraphs(item["description"]), tracklist_title="Tracklist" if complete else "Selected tracks", tracklist_note=note, tracklist=tracklist, credits=credits, episode_navigation=episode_navigation)
         pages[f'radio/{item["slug"]}/index.html'] = document(item["title"] + " — " + show["title"] + " | zree", item["description"] or show["description"], body, f'/radio/{item["slug"]}/', artwork)
     return pages
 

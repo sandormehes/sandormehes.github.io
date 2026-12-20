@@ -85,11 +85,29 @@ class SiteTests(unittest.TestCase):
                 self.assertEqual(canonical, [expected])
                 meta = {a["property"]: a["content"] for t, a in tags if t == "meta" and "property" in a}
                 self.assertEqual(meta["og:url"], expected)
+                self.assertTrue(meta["og:title"].strip())
+                self.assertTrue(meta["og:description"].strip())
+                self.assertTrue(any(t == "link" and a.get("rel") == "icon" and
+                                    a.get("href") == "/assets/zree.svg" for t, a in tags))
                 self.assertTrue(meta["og:image:alt"])
                 image = urlsplit(meta["og:image"])
                 self.assertEqual(image.scheme, "https")
                 if image.netloc == urlsplit(ORIGIN).netloc:
                     self.assertTrue((ROOT / unquote(image.path).lstrip("/")).is_file())
+
+    def test_artist_page_layout(self):
+        for path, tags in self.pages.items():
+            if path.name != "index.html" or path == Path("index.html"):
+                continue
+            with self.subTest(page=path):
+                main = next(a for t, a in tags if t == "main")
+                self.assertIn("artist-page", main["class"].split())
+                headings = [a for t, a in tags if t == "header" and "page-heading" in a.get("class", "").split()]
+                self.assertEqual(len(headings), 1)
+                detail = len(path.parts) > 2
+                self.assertEqual("detail-heading" in headings[0]["class"].split(), detail)
+                self.assertEqual("data-artwork-slot" in headings[0],
+                                 path.parts[0] != "about" and not (detail and path.parts[0] == "radio"))
 
     def test_archive_media(self):
         clips = []

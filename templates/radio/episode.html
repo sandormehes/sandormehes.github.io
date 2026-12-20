@@ -1,19 +1,21 @@
         <a class="back-link meta" href="/radio/">← Radio archive</a>
         <article class="radio-episode" aria-labelledby="episode-title">
-            <div class="episode-layout">
-                $artwork
-                <header class="episode-copy">
-                    <span class="meta muted">Radio / $show_title</span>
-                    <h1 id="episode-title">$episode_title</h1>
+            <header class="page-heading detail-heading">
+                <h1 id="episode-title">$episode_title</h1>
+                <p class="intro">$show_title<br><span class="muted">$station</span></p>
+            </header>
+            <div class="editorial-section episode-layout">
+                <div class="section-content">
                     $metadata
                     <section class="audio-region" aria-label="Listen to this episode">
                         <h2 class="meta muted">Listen</h2>
                         $player
                     </section>
                     <div class="episode-description">$description</div>
-                </header>
+                </div>
+                $artwork
             </div>
-            <section class="tracklist-section" aria-labelledby="tracklist-title">
+            <section class="editorial-section" aria-labelledby="tracklist-title">
                 <div class="section-label">
                     <h2 id="tracklist-title">$tracklist_title</h2>
                     $tracklist_note
