@@ -25,7 +25,7 @@ function redirectOldSection() {
 }
 
 if (!redirectOldSection()) {
-    const header = document.querySelector(".site-header");
+    const menu = document.querySelector(".mobile-menu");
     const menuButton = document.querySelector(".menu-toggle");
     const navigation = document.querySelector("#site-nav");
     const mobile = window.matchMedia("(max-width: 639px)");
@@ -35,9 +35,7 @@ if (!redirectOldSection()) {
     );
 
     function closeMenu(returnFocus = false) {
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.querySelector("span").textContent = "+";
-        navigation.classList.remove("open");
+        menu.open = false;
         if (returnFocus) menuButton.focus();
     }
 
@@ -48,17 +46,8 @@ if (!redirectOldSection()) {
         }
     }
 
-    header.classList.add("has-menu");
-    menuButton.hidden = false;
-    menuButton.addEventListener("click", () => {
-        const open = menuButton.getAttribute("aria-expanded") !== "true";
-        menuButton.setAttribute("aria-expanded", String(open));
-        menuButton.querySelector("span").textContent = open ? "−" : "+";
-        navigation.classList.toggle("open", open);
-    });
-
     document.addEventListener("keydown", event => {
-        if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") closeMenu(true);
+        if (event.key === "Escape" && menu.open) closeMenu(true);
     });
 
     navigation.addEventListener("click", event => {

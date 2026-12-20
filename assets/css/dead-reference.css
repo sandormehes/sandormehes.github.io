@@ -24,7 +24,7 @@
 }
 .programme-list li {
     display: grid;
-    grid-template-columns: 12ch minmax(0, 1fr);
+    grid-template-columns: min(12ch, 45%) minmax(0, 1fr);
     gap: var(--space-6);
     align-items: baseline;
     padding-block: var(--space-4);

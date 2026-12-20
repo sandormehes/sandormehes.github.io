@@ -9,7 +9,8 @@ About each have a dedicated page. Contact remains at `/#contact`.
 
 Keep the existing static delivery for this increment. HTML contains all essential
 content and navigation, native CSS uses `docs/design-tokens.css`, and a small
-JavaScript file adds the mobile menu and current-section state. Radio content is
+JavaScript file adds Escape handling and current-section state. A native
+details disclosure controls the adjacent navigation on mobile. Radio content is
 rendered by a standard-library Python command into checked-in static HTML. There
 is no application framework or package installation, and deployment still needs
 no build step. A future Astro or TypeScript migration remains a separate decision.
@@ -71,8 +72,9 @@ The static site loads `assets/js/plate.js` on the homepage, Music, Instruments,
 Projects, Dead Reference and the radio archive. Only the homepage animates.
 Its motion toggle, reduced-motion preference and document and viewport visibility
 control the animation loop. The other pages render a still pose on resize.
-Without canvas or JavaScript the homepage keeps Fields of Feedback and the
-section headers collapse to their text. About and radio episodes keep their own
+Without canvas or JavaScript the homepage keeps Fields of Feedback. When
+scripting is enabled, section headers reserve the artwork row before the canvas
+arrives, even if rendering fails. About and radio episodes keep their own
 layouts and do not request the renderer.
 
 The default preview uses the same files as a static host. Explicit private

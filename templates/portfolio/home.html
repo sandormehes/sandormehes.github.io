@@ -14,18 +14,18 @@
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
 $sharing
     <link rel="stylesheet" href="docs/design-tokens.css">
-    <link rel="stylesheet" href="assets/css/zree.css?v=6">
+    <link rel="stylesheet" href="assets/css/zree.css?v=7">
     <link rel="stylesheet" href="assets/css/portfolio.css?v=3">
-    <script src="assets/js/zree.js?v=3" defer></script>
+    <script src="assets/js/zree.js?v=4" defer></script>
     <script src="/assets/js/plate.js" defer></script>
 </head>
 <body data-page="home">
     <a class="skip-link" href="#content">Skip to content</a>
     <header class="site-header shell">
         <a class="wordmark" href="#home" aria-label="zree home">zree</a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
-            Menu <span aria-hidden="true">+</span>
-        </button>
+        <details class="mobile-menu">
+            <summary class="menu-toggle" aria-controls="site-nav">Menu <span aria-hidden="true"></span></summary>
+        </details>
         <nav id="site-nav" aria-label="Main navigation">
             <a id="music" href="/music/">Music</a>
             <a id="radio" href="/radio/">Radio</a>
