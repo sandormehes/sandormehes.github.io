@@ -131,24 +131,14 @@ The setup command rejects a private location inside the checkout. Arrange a
 separate private backup or private file sync between the computers; Git does not
 transfer these folders. There are no symlinks to them in the site.
 
-The reviewed hero artwork is a private module at `artwork/hero.js`. `make serve`
-can load it through a fixed loopback-only preview endpoint, injecting its script
-into the homepage response without changing any source files. Only that one module
-is exposed; the private folders cannot be browsed through the server. Copy the
-module separately through your private storage to review the same artwork on
-both computers. Without it, the site uses an already-published archive image.
+Plate III is tracked at `assets/js/plate.js`. Both `make serve` and
+`make serve-public` use this version even if an older private study exists.
 
-The same optional module can appear on radio episode pages with artwork slots,
-when neither published episode nor show artwork exists. Published artwork takes
-priority on episode pages.
-Music, the radio archive, Instruments, Projects and Dead Reference also accept an optional
-decorative canvas. Compatible modules append it to the element marked
-`data-artwork-slot`. Public mode disables private artwork on every page.
-
-For a custom private location, use `make setup PRIVATE_DIR="/path/to/private-work"`
-and `make serve PRIVATE_DIR="/path/to/private-work"`. To inspect the exact tracked
-site without private artwork, run `make serve-public PORT=8002` and open
-`http://127.0.0.1:8002/`.
+For an unpublished study, run `make serve-private` or
+`make serve-private PRIVATE_DIR="/path/to/private-work"`. Only the file
+`artwork/hero.js` under that directory can override Plate III. This override
+is served in memory and never copied into Git. The equivalent direct command
+is `python3 scripts/dev.py serve --private-artwork`.
 
 `.gitignore` also excludes reserved local directories, common editable design
 formats, secrets, editor settings, and OS files as a fallback. It intentionally
@@ -174,7 +164,7 @@ existing tracked media and `.DS_Store` files are unchanged by this setup.
    `make serve PORT=8001`. The server binds to this computer's loopback interface.
    Stop it with Ctrl+C. Without Make, use `python3 scripts/dev.py check` followed
    by `python3 scripts/dev.py serve --port 8000` from the root. A plain
-   `python3 -m http.server` also serves the static site with its published fallback,
+   `python3 -m http.server` also serves the static site with Plate III,
    but does not load the optional private artwork.
 
 3. Check changes and stage only the intended files by their explicit paths:

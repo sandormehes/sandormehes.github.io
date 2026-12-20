@@ -44,7 +44,7 @@ class SiteTests(unittest.TestCase):
                     self.assertFalse(any(k.startswith("on") or k == "style" for k in attrs))
                     if tag == "script":
                         self.assertEqual(policy.get("script-src"), ["'self'"])
-                        self.assertIn(urlsplit(attrs["src"]).path, ("assets/js/zree.js", "/assets/js/zree.js", "/assets/js/archive.js"))
+                        self.assertIn(urlsplit(attrs["src"]).path, ("assets/js/zree.js", "/assets/js/zree.js", "/assets/js/plate.js", "/assets/js/archive.js"))
                     if "data-embed" in attrs:
                         self.assertTrue(attrs["data-embed"].startswith("https://www.youtube-nocookie.com/embed/"))
                         self.assertEqual(policy["frame-src"], ["https://www.youtube-nocookie.com"])
@@ -94,6 +94,19 @@ class SiteTests(unittest.TestCase):
                 self.assertEqual(image.scheme, "https")
                 if image.netloc == urlsplit(ORIGIN).netloc:
                     self.assertTrue((ROOT / unquote(image.path).lstrip("/")).is_file())
+
+    def test_plate_is_loaded_once_only_on_approved_pages(self):
+        expected = {"index.html", "music/index.html", "instruments/index.html", "projects/index.html",
+                    "projects/dead-reference/index.html", "radio/index.html"}
+        found = set()
+        for path, tags in self.pages.items():
+            scripts = [a for t, a in tags if t == "script" and a["src"] == "/assets/js/plate.js"]
+            if scripts:
+                self.assertEqual(len(scripts), 1, path)
+                self.assertIn("defer", scripts[0])
+                self.assertTrue(any("data-artwork" in a or "data-artwork-slot" in a for _, a in tags))
+                found.add(path.as_posix())
+        self.assertEqual(found, expected)
 
     def test_artist_page_layout(self):
         for path, tags in self.pages.items():

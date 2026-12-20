@@ -130,6 +130,18 @@ class PreviewTests(unittest.TestCase):
             with urlopen(base + "/radio/") as response:
                 self.assertNotIn(b"/__private__/", response.read())
 
+    def test_private_preview_replaces_plate_without_loading_two_renderers(self):
+        public = b'<body><script src="/assets/js/plate.js" defer></script></body>'
+        (self.site / "index.html").write_bytes(public)
+        with self.server(self.artwork) as base:
+            with urlopen(base + "/") as response:
+                html = response.read()
+                self.assertNotIn(b"plate.js", html)
+                self.assertEqual(html.count(b"/__private__/hero.js"), 1)
+        with self.server(None) as base:
+            with urlopen(base + "/") as response:
+                self.assertEqual(response.read(), public)
+
     def test_head_matches_get_without_a_body(self):
         with self.server(self.artwork) as base:
             for path in ("/", "/__private__/hero.js"):

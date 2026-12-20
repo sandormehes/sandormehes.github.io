@@ -22,10 +22,9 @@ directly; refresh the browser after editing. The new homepage uses native HTML,
 CSS, and JavaScript. Historical pages and their external embeds remain available
 through the academic archive.
 
-`make serve` optionally loads `../sandormehes-private/artwork/hero.js` in memory
-for local review. That artwork is never copied into Git. Use
-`make serve-public PORT=8002` to inspect the tracked site and its published artwork
-fallback, or `make test` to verify preview isolation. See
+`make serve` and `make serve-public` use the tracked Plate III renderer.
+Use `make serve-private` to preview an unpublished override outside Git.
+Run `make test` to verify preview isolation. See
 [the architecture notes](docs/ARCHITECTURE.md) for the implementation boundaries.
 
 The [Low End Depression archive](radio/index.html) and

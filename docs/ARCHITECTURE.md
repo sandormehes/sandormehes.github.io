@@ -67,27 +67,18 @@ and has no deployment step.
 
 ## Artwork
 
-The tracked site uses the already-published Fields of Feedback image as a truthful
-fallback. It can render without JavaScript, canvas, or private files.
+The static site loads `assets/js/plate.js` on the homepage, Music, Instruments,
+Projects, Dead Reference and the radio archive. Only the homepage animates.
+Its motion toggle, reduced-motion preference and document and viewport visibility
+control the animation loop. The other pages render a still pose on resize.
+Without canvas or JavaScript the homepage keeps Fields of Feedback and the
+section headers collapse to their text. About and radio episodes keep their own
+layouts and do not request the renderer.
 
-The reviewed computational surface remains outside Git at
-`../sandormehes-private/artwork/hero.js`. The local preview can inject this one
-module into the homepage, eligible radio episodes and the marked headers on
-Music, Radio, Instruments, Projects and Dead Reference in memory. It does not modify the source HTML,
-create symlinks, or copy artwork into the checkout. The module supplies its own
-canvas, pause control, reduced-motion handling, and visibility lifecycle.
-
-`scripts/dev.py serve` binds to `127.0.0.1`. Its only private asset endpoint is
-`/__private__/hero.js`; it does not expose a directory or other private files.
-`--without-private-artwork` disables the endpoint and injection. An ordinary static
-host receives only the tracked fallback and never requests that private endpoint.
-The private module must be transferred separately to another computer. Radio
-episodes use their published episode or show artwork first; only episodes without
-published artwork expose an optional local artwork slot.
-
-Final artwork integration is separate from sharing this implementation. Keep the
-illustrative procedural surface private until its publication is deliberately
-approved.
+The default preview uses the same files as a static host. Explicit private
+preview mode replaces the renderer in memory with `/__private__/hero.js` when
+the local module exists. This mode also supports episodes without cover art.
+Previous experiments remain outside the repository.
 
 ## Content
 

@@ -2,7 +2,7 @@ PYTHON ?= python3
 PORT ?= 8000
 PRIVATE_DIR ?= ../sandormehes-private
 
-.PHONY: help setup check test radio portfolio serve serve-public status
+.PHONY: help setup check test radio portfolio serve serve-public serve-private status
 
 help:
 	@echo "make setup  - configure this clone and create private workspace folders"
@@ -11,7 +11,8 @@ help:
 	@echo "make radio  - render the radio archive and episode pages"
 	@echo "make portfolio - render Home, Music, Instruments, Projects and About"
 	@echo "make serve  - preview at http://127.0.0.1:8000 (PORT=8001 to override)"
-	@echo "make serve-public - preview with the published artwork fallback"
+	@echo "make serve-public - same tracked artwork as make serve"
+	@echo "make serve-private - preview the optional private artwork override"
 	@echo "make status - show the current branch, tracking, and remotes"
 
 setup:
@@ -30,13 +31,13 @@ radio:
 portfolio:
 	$(PYTHON) scripts/portfolio.py build
 
-serve: radio portfolio
+serve serve-public: radio portfolio
 	$(MAKE) check
-	$(PYTHON) scripts/dev.py serve --port $(PORT) --private-dir "$(PRIVATE_DIR)"
+	$(PYTHON) scripts/dev.py serve --port $(PORT)
 
-serve-public: radio portfolio
+serve-private: radio portfolio
 	$(MAKE) check
-	$(PYTHON) scripts/dev.py serve --port $(PORT) --without-private-artwork
+	$(PYTHON) scripts/dev.py serve --port $(PORT) --private-artwork --private-dir "$(PRIVATE_DIR)"
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v

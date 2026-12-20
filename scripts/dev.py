@@ -93,7 +93,11 @@ def preview_handler(directory: Path, private_artwork: Path | None):
                         and b" data-artwork-slot>" not in content):
                     return super().send_head()
                 script = b'<script type="module" src="/__private__/hero.js"></script>\n'
-                content = content.replace(b"</body>", script + b"</body>", 1)
+                published = b'<script src="/assets/js/plate.js" defer></script>'
+                if published in content:
+                    content = content.replace(published, script.rstrip(), 1)
+                else:
+                    content = content.replace(b"</body>", script + b"</body>", 1)
                 content_type = "text/html; charset=utf-8"
             else:
                 return super().send_head()
@@ -119,7 +123,7 @@ def serve(port: int, private_dir: Path, without_private_artwork: bool) -> None:
         if artwork is not None and artwork.is_file():
             print(f"Local artwork: {artwork} (served in memory; never copied into Git)", flush=True)
         else:
-            print("Using the published artwork fallback.", flush=True)
+            print("Using the tracked Plate III artwork.", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
@@ -139,7 +143,9 @@ def main() -> None:
     serve_parser.add_argument(
         "--private-dir", type=Path, default=ROOT.parent / "sandormehes-private"
     )
-    serve_parser.add_argument("--without-private-artwork", action="store_true")
+    mode = serve_parser.add_mutually_exclusive_group()
+    mode.add_argument("--private-artwork", action="store_true", help="Preview a local artwork override")
+    mode.add_argument("--without-private-artwork", action="store_true", help="Use tracked artwork (default)")
     args = parser.parse_args()
     check_python()
     if args.command == "setup":
@@ -147,7 +153,7 @@ def main() -> None:
     elif args.command == "check":
         check()
     else:
-        serve(args.port, args.private_dir, args.without_private_artwork)
+        serve(args.port, args.private_dir, not args.private_artwork)
 
 
 if __name__ == "__main__":
