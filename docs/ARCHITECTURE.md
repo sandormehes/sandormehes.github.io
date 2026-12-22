@@ -56,8 +56,8 @@ click creates an iframe. Direct YouTube links remain usable without scripting.
 
 Each document declares its content security policy before loading assets. The
 default is deny, with local CSS and page-specific allowances for scripts and
-media. Only video pages allow YouTube frames. The Test Tone WebP is a local copy
-of the published Mixcloud cover. The radio template also allows the station's
+media. Only video pages allow YouTube frames. The Test Tone WebP is a local export
+of the original broadcast poster. The radio template also allows the station's
 fallback artwork and HTTPS recordings. Check any new media hosts against the
 policy when editing the catalog.
 
@@ -88,9 +88,9 @@ Do not migrate the mockup's sample episodes or tracklist rows into the website.
 Pages use confirmed positioning, truthful empty states, and existing documentation.
 The first radio episode is Test Tone, using the artist's corrected 31-track list
 and 1 December guest-show details from the earlier project discussion. Mixcloud
-provides the episode cover, recording duration and external listening page. A native
-audio player appears only when a public direct-file URL is provided; external
-listen-back URLs are supported without automatically loading an embed.
+provides the recording duration and external listening page. A native
+audio player appears only when a public direct-file URL is provided; Mixcloud show
+URLs otherwise load a Mini widget without autoplay. Other services use links.
 
 Unknown dates and durations remain absent. Incomplete tracklists are explicitly
 labelled as selections without invented running-order positions. User-supplied

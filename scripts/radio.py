@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 from string import Template
 import sys
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 if __package__:
     from .metadata import sharing
@@ -129,12 +129,22 @@ def action(href, label):
     return f'<a class="text-action" href="{escape(href, quote=True)}">{escape(label)} <span aria-hidden="true">↗</span></a>'
 
 
+def mixcloud_player(item):
+    link = item["listen_url"]
+    if item["audio_url"] or not re.fullmatch(r"https://www[.]mixcloud[.]com/[\w-]+/[\w-]+/", link):
+        return ""
+    feed = quote(urlsplit(link).path, safe="")
+    return (f'<iframe class="mixcloud-player" title="{escape(item["title"])} — Mixcloud" '
+            f'src="https://player-widget.mixcloud.com/?mini=1&amp;feed={feed}"></iframe>')
+
+
 def render(catalog, templates=TEMPLATES):
     show, episodes = catalog["show"], catalog["episodes"]
     template = lambda name, **values: Template((templates / name).read_text(encoding="utf-8")).substitute(values)
 
-    def document(title, description, body, route, artwork):
+    def document(title, description, body, route, artwork, embedded=False):
         page = template("layout.html", title=escape(title), description=escape(description, quote=True),
+                        frame_policy="; frame-src https://player-widget.mixcloud.com" if embedded else "",
                         body=body, sharing=sharing(route, artwork))
         return STAMP + "\n".join(line.rstrip() for line in page.splitlines()) + "\n"
 
@@ -173,12 +183,16 @@ def render(catalog, templates=TEMPLATES):
         if item["duration_seconds"]:
             metadata.append(f'<div><dt>Duration</dt><dd>{duration(item["duration_seconds"])}</dd></div>')
         metadata = '<dl class="episode-meta">' + "".join(metadata) + '</dl>'
-        player = ''
-        if item["audio_url"]:
-            player = f'<audio controls preload="none" aria-label="{escape(item["title"], quote=True)} recording" src="{escape(item["audio_url"], quote=True)}">Your browser does not support audio playback.</audio>'
-        elif not item["listen_url"]:
-            player = '<p class="audio-unavailable">Recording not available yet.</p>'
-        player += action(item["listen_url"], "Listen to the recording") if item["listen_url"] else action(item["source_url"], "Show on " + show["source_name"])
+        embed = mixcloud_player(item)
+        player = embed
+        if not embed:
+            player = ''
+            if item["audio_url"]:
+                player = f'<audio controls preload="none" aria-label="{escape(item["title"], quote=True)} recording" src="{escape(item["audio_url"], quote=True)}">Your browser does not support audio playback.</audio>'
+            elif not item["listen_url"]:
+                player = '<p class="audio-unavailable">Recording not available yet.</p>'
+            player += action(item["listen_url"], "Listen to the recording") if item["listen_url"] else action(item["source_url"], "Show on " + show["source_name"])
+            player = f'<section class="audio-region" aria-label="Listen to this episode"><h2 class="meta muted">Listen</h2>{player}</section>'
         complete = item["tracklist_complete"]
         tracks = []
         for number, track in enumerate(item["tracklist"], 1):
@@ -201,7 +215,7 @@ def render(catalog, templates=TEMPLATES):
                 neighbors.append(f'<a href="/radio/{other["slug"]}/"><span class="meta muted">{label}</span><span>{escape(other["title"])}</span><span aria-hidden="true">↗</span></a>')
         episode_navigation = '<nav class="episode-pagination" aria-label="More episodes">' + ''.join(neighbors) + '</nav>' if neighbors else ''
         body = template("episode.html", artwork=visual, show_title=escape(show["title"]), station=escape(show["source_name"]), episode_title=escape(item["title"]), metadata=metadata, player=player, description=paragraphs(item["description"]), tracklist_title="Tracklist" if complete else "Selected tracks", tracklist_note=note, tracklist=tracklist, credits=credits, episode_navigation=episode_navigation)
-        pages[f'radio/{item["slug"]}/index.html'] = document(item["title"] + " — " + show["title"] + " | zree", item["description"] or show["description"], body, f'/radio/{item["slug"]}/', artwork)
+        pages[f'radio/{item["slug"]}/index.html'] = document(item["title"] + " — " + show["title"] + " | zree", item["description"] or show["description"], body, f'/radio/{item["slug"]}/', artwork, embedded=bool(embed))
     return pages
 
 

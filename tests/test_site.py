@@ -40,8 +40,15 @@ class SiteTests(unittest.TestCase):
                         self.assertIn(policy.get("script-src", ["'none'"]), [["'self'"], ["'none'"]])
                     if tag in ("script", "link", "body"):
                         self.assertIsNotNone(policy)
-                    self.assertNotIn(tag, ("base", "form", "iframe", "object", "embed", "style"))
+                    self.assertNotIn(tag, ("base", "form", "object", "embed", "style"))
                     self.assertFalse(any(k.startswith("on") or k == "style" for k in attrs))
+                    if tag == "iframe":
+                        self.assertEqual(path.parts[0], "radio")
+                        self.assertEqual(len(path.parts), 3)
+                        self.assertEqual(policy["frame-src"], ["https://player-widget.mixcloud.com"])
+                        self.assertTrue(attrs["src"].startswith("https://player-widget.mixcloud.com/?mini=1&feed="))
+                        self.assertTrue(attrs["title"])
+                        self.assertNotIn("srcdoc", attrs)
                     if tag == "script":
                         self.assertEqual(policy.get("script-src"), ["'self'"])
                         self.assertIn(urlsplit(attrs["src"]).path, ("assets/js/zree.js", "/assets/js/zree.js", "/assets/js/plate.js", "/assets/js/archive.js"))
@@ -64,7 +71,7 @@ class SiteTests(unittest.TestCase):
                                 self.assertIn(url.scheme, ("https", "http", "mailto", "tel"))
                             else:
                                 self.assertEqual(url.scheme, "https")
-                                self.assertIn(tag, ("img", "audio"))
+                                self.assertIn(tag, ("img", "audio", "iframe"))
                                 if tag == "img":
                                     self.assertEqual(url.netloc, "media.lahmacun.hu")
                             continue

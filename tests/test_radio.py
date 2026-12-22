@@ -61,6 +61,22 @@ class RadioTests(unittest.TestCase):
         self.assertIn("Recording not available yet.", page)
         self.assertIn("Tracklist not available yet.", page)
 
+    def test_mixcloud_replaces_listening_link_only_for_show_urls(self):
+        raw = catalog()
+        episode = raw["episodes"][0]
+        episode["listen_url"] = "https://www.mixcloud.com/zreehun/test-tone/"
+        pages = render(validate(raw))
+        page = pages["radio/test-episode/index.html"]
+        frames = [attrs for tag, attrs in Elements(page).elements if tag == "iframe"]
+        self.assertEqual(len(frames), 1)
+        self.assertEqual(frames[0]["src"], "https://player-widget.mixcloud.com/?mini=1&feed=%2Fzreehun%2Ftest-tone%2F")
+        self.assertNotIn("Listen to the recording", page)
+        self.assertNotIn("frame-src", pages["radio/index.html"])
+        episode["listen_url"] = "https://www.mixcloud.com.example.org/user/show/"
+        page = render(validate(raw))["radio/test-episode/index.html"]
+        self.assertNotIn("<iframe", page)
+        self.assertIn("Listen to the recording", page)
+
     def test_native_audio_requires_deliberate_playback(self):
         raw = catalog()
         raw["episodes"][0]["audio_url"] = "https://example.com/recording.mp3"

@@ -14,9 +14,9 @@ or copies media files; published artwork and recordings can use stable HTTPS URL
   recent corrected list takes precedence over earlier drafts; supplied spelling,
   punctuation, and running order are preserved.
 - [Test Tone on Mixcloud](https://www.mixcloud.com/zreehun/low-end-depression-test-tone/)
-  supplies the listen-back link, episode cover and recording duration (1:37:35),
-  checked on 19 December 2026. The published cover is stored locally as
-  `/images/test-tone.webp`. Playback is external.
+  supplies the recording and duration (1:37:35), checked on 19 December 2026.
+  The episode embeds the Mixcloud Mini player. The artist-supplied broadcast
+  poster is stored at `/images/test-tone-poster.webp`.
 
 ## Updating the archive
 
