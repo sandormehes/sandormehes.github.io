@@ -69,8 +69,8 @@ or licensing decisions.
 The local environment and initial design study are established on `zree`. The
 implementation includes the responsive static homepage, the Low End Depression
 archive, and individual episode pages. Test Tone uses the artist-supplied title,
-1 December guest-show context, and corrected 31-track list. The episode links to
-the recording on Mixcloud and uses its published cover. Private mockup sample data
+1 December guest-show context, and corrected 31-track list. The episode embeds
+the recording on Mixcloud and uses the original broadcast poster. Private mockup sample data
 is not used as published episode content.
 
 `DESIGN_SYSTEM.md` separates approved direction from the initial measurable

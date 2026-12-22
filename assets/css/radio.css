@@ -18,6 +18,7 @@
 .episode-meta { display: flex; flex-wrap: wrap; gap: 24px 40px; margin: 0; font: 400 var(--text-meta)/1.5 var(--font-meta); }
 .episode-meta dt { margin-bottom: 8px; color: var(--color-muted); }
 .episode-meta dd { margin: 0; }
+.mixcloud-player { display: block; width: 100%; height: 60px; margin-block: 32px; border: 0; }
 .audio-region { margin-block: 32px; padding-block: 24px; border-block: 1px solid var(--color-rule); }
 .audio-region audio { display: block; width: 100%; height: 44px; margin-top: 16px; color-scheme: dark; }
 .audio-region .text-action { margin-top: 12px; }

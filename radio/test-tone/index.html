@@ -3,7 +3,7 @@
 <html lang="en-GB">
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; style-src 'self'; font-src 'self'; manifest-src 'self'; img-src 'self' https://media.lahmacun.hu; media-src 'self' https:; script-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; style-src 'self'; font-src 'self'; manifest-src 'self'; img-src 'self' https://media.lahmacun.hu; media-src 'self' https:; script-src 'self'; frame-src https://player-widget.mixcloud.com">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#080808">
@@ -16,13 +16,13 @@
     <link rel="canonical" href="https://www.sandormehes.com/radio/test-tone/">
     <meta property="og:url" content="https://www.sandormehes.com/radio/test-tone/">
     <meta property="og:site_name" content="zree">
-    <meta property="og:image" content="https://www.sandormehes.com/images/test-tone.webp">
-    <meta property="og:image:alt" content="Test Tone cover for Low End Depression 000">
+    <meta property="og:image" content="https://www.sandormehes.com/images/test-tone-poster.webp">
+    <meta property="og:image:alt" content="Low End Depression — Test Tone. White waveform on the black poster for the 1 December 2026 broadcast on Lahmacun Radio, Budapest.">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/svg+xml" href="/assets/zree.svg">
     <link rel="stylesheet" href="/docs/design-tokens.css">
     <link rel="stylesheet" href="/assets/css/zree.css?v=7">
-    <link rel="stylesheet" href="/assets/css/radio.css?v=3">
+    <link rel="stylesheet" href="/assets/css/radio.css?v=4">
     <script src="/assets/js/zree.js?v=4" defer></script>
 </head>
 <body data-page="radio">
@@ -51,13 +51,10 @@
             <div class="editorial-section episode-layout">
                 <div class="section-content">
                     <dl class="episode-meta"><div><dt>Broadcast</dt><dd><time datetime="2026-12-01">01 Dec 2026</time></dd></div><div><dt>Duration</dt><dd>1:37:35</dd></div></dl>
-                    <section class="audio-region" aria-label="Listen to this episode">
-                        <h2 class="meta muted">Listen</h2>
-                        <a class="text-action" href="https://www.mixcloud.com/zreehun/low-end-depression-test-tone/">Listen to the recording <span aria-hidden="true">↗</span></a>
-                    </section>
+                    <iframe class="mixcloud-player" title="Test Tone — Mixcloud" src="https://player-widget.mixcloud.com/?mini=1&amp;feed=%2Fzreehun%2Flow-end-depression-test-tone%2F"></iframe>
                     <div class="episode-description"><p>The first Low End Depression guest show on Lahmacun Radio. Selected by zree.</p></div>
                 </div>
-                <figure class="episode-artwork"><img class="hero-fallback" src="/images/test-tone.webp" alt="Test Tone cover for Low End Depression 000" width="800" height="800"><figcaption class="artwork-caption meta muted"><span>Low End Depression 000 / Test Tone</span></figcaption></figure>
+                <figure class="episode-artwork"><img class="hero-fallback" src="/images/test-tone-poster.webp" alt="Low End Depression — Test Tone. White waveform on the black poster for the 1 December 2026 broadcast on Lahmacun Radio, Budapest." width="800" height="800"><figcaption class="artwork-caption meta muted"><span>Low End Depression 000 / Test Tone</span></figcaption></figure>
             </div>
             <section class="editorial-section" aria-labelledby="tracklist-title">
                 <div class="section-label">
