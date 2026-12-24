@@ -122,7 +122,7 @@ class PreviewTests(unittest.TestCase):
             for route in ("radio", "music", "instruments", "projects", "projects/dead-reference", "about"):
                 for suffix in ("/", "/index.html"):
                     with urlopen(f"{base}/{route}{suffix}") as response:
-                        self.assertEqual(b"/__private__/hero.js" in response.read(), route != "about")
+                        self.assertEqual(b"/__private__/hero.js" in response.read(), route not in {"about", "music"})
             (self.site / "instruments/index.html").write_bytes(self.page)
             with urlopen(base + "/instruments/") as response:
                 self.assertEqual(response.read(), self.page)
