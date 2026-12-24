@@ -1,6 +1,8 @@
 """Public portfolio navigation, content and playback contracts."""
 
+import json
 import unittest
+from unittest.mock import patch
 from xml.etree import ElementTree as ET
 
 from scripts import portfolio
@@ -55,6 +57,41 @@ class PortfolioTests(unittest.TestCase):
         expected = {portfolio.ORIGIN + "/" + page.relative_to(portfolio.ROOT).as_posix().removesuffix("index.html")
                     for page in pages}
         self.assertEqual(set(links), expected)
+
+    def test_featured_recording_drives_both_pages(self):
+        data = {"mixes": [{"episode": slug, "note": ""} for slug in ("one", "two")],
+                "featured_episode": "two", "performances": [], "productions": []}
+        episodes = [{"slug": slug, "title": slug, "date": None, "image": None, "audio_url": "",
+                     "listen_url": f"https://www.mixcloud.com/artist/{slug}/"} for slug in ("one", "two")]
+        original = portfolio.Path.read_text
+
+        def read(path, **kwargs):
+            return json.dumps(data) if path.name == "music.json" else original(path, **kwargs)
+
+        with patch.object(portfolio.Path, "read_text", read), patch.object(
+                portfolio.radio, "validate", return_value={"episodes": episodes}):
+            pages = dict(portfolio.render())
+            self.assertIn('href="/radio/two/">Listen', pages[portfolio.ROOT / "index.html"])
+            music = pages[portfolio.ROOT / "music/index.html"]
+            self.assertLess(music.index("<h3>two"), music.index("<h3>one"))
+            self.assertEqual(music.count("<iframe"), 1)
+            self.assertIn("feed=%2Fartist%2Ftwo%2F", music)
+            self.assertLess(music.index("Episode and tracklist"), music.index("Open on Mixcloud"))
+            self.assertNotIn("autoplay", music.lower())
+            episodes[1]["audio_url"] = "/recording.wav"
+            music = dict(portfolio.render())[portfolio.ROOT / "music/index.html"]
+            self.assertIn('<audio controls preload="none"', music)
+            self.assertNotIn("frame-src", music)
+            self.assertNotIn("<iframe", music)
+
+    def test_feature_selection_validation(self):
+        data = {"mixes": [{"episode": "one"}], "featured_episode": "other"}
+        with self.assertRaises(ValueError):
+            portfolio.featured_episode(data, {"episodes": []})
+        del data["featured_episode"]
+        with self.assertRaises(ValueError):
+            portfolio.featured_episode(data, {"episodes": [{"slug": "one", "audio_url": "", "listen_url": ""}]})
+        self.assertIsNone(portfolio.featured_episode({"mixes": []}, {"episodes": []}))
 
     def test_missing_episode_is_rejected(self):
         with self.assertRaises(ValueError):

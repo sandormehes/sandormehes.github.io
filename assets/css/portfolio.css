@@ -1,5 +1,7 @@
 .mix h3 { margin: 0; font-weight: var(--weight-regular); letter-spacing: -0.015em; }
 .folio-links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 24px; }
+.mix .mixcloud-player, .mix audio { display: block; width: 100%; margin-top: 24px; border: 0; }
+.mix .mixcloud-player { height: 60px; }
 .mix + .mix { border-top: 1px solid var(--color-rule); margin-top: 40px; padding-top: 40px; }
 .mix h3 { font-size: var(--text-section); line-height: 1.4; margin-bottom: 12px; }
 .mix + .folio-links { margin-top: 40px; border-top: 1px solid var(--color-rule); padding-top: 16px; }

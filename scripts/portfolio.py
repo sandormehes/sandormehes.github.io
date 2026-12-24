@@ -58,21 +58,47 @@ def latest_activity(data, catalog):
     return dates(items, limit=3)
 
 
+def featured_episode(data, catalog):
+    selected = [mix["episode"] for mix in data["mixes"]]
+    if len(set(selected)) != len(selected):
+        raise ValueError("Selected mixes must be unique")
+    slug = data.get("featured_episode", selected[0] if selected else None)
+    if slug is None and not selected:
+        return None
+    if slug not in selected:
+        raise ValueError("featured_episode must reference a selected mix")
+    item = next((e for e in catalog["episodes"] if e["slug"] == slug), None)
+    if not item or not (item["audio_url"] or item["listen_url"]):
+        raise ValueError(f"Missing featured recording: {slug}")
+    return item
+
+
 def music_body(data, catalog):
     episodes = {e["slug"]: e for e in catalog["episodes"]}
     mixes = []
+    featured = featured_episode(data, catalog)
     for mix in data["mixes"]:
         slug = mix["episode"]
         if slug not in episodes:
             raise ValueError(f"Unknown radio episode: {slug}")
         item = episodes[slug]
-        listen = radio.action(item["listen_url"], "Listen") if item["listen_url"] else ""
+        embed = radio.mixcloud_player(item)
+        player = ""
+        if item == featured:
+            player = embed
+            if item["audio_url"]:
+                player = (f'<audio controls preload="none" aria-label="{escape(item["title"])} recording" '
+                          f'src="{escape(item["audio_url"])}"></audio>')
+        label = "Open on Mixcloud" if embed else "Listen externally"
+        listen = radio.action(item["listen_url"], label) if item["listen_url"] else ""
         tracklist = radio.action(f"/radio/{slug}/", "Episode and tracklist")
-        mixes.append(f'''                <article class="mix">
+        article = f'''                <article class="mix">
                     <h3>{escape(item["title"])}</h3>
                     <p class="reading-width">{escape(mix["note"])}</p>
-                    <div class="folio-links">{listen}{tracklist}</div>
-                </article>''')
+                    {player}
+                    <div class="folio-links">{tracklist}{listen}</div>
+                </article>'''
+        mixes.insert(0 if item == featured else len(mixes), article)
     productions = ""
     if data["productions"]:
         productions = f'''        <section id="productions" class="editorial-section">
@@ -106,8 +132,10 @@ def render():
     bio, contact = rest.split("\n\nBookings, commissions and workshops\n")
     samples = json.loads((ROOT / "content/samples.json").read_text(encoding="utf-8"))
     email = escape(contact.splitlines()[0])
+    featured = featured_episode(data, catalog)
+    listen_url = f'/radio/{featured["slug"]}/' if featured else "/radio/"
     yield ROOT / "index.html", STAMP + template(
-        "home", activities=latest_activity(data, catalog), email=email, sharing=sharing("/")
+        "home", listen_url=listen_url, activities=latest_activity(data, catalog), email=email, sharing=sharing("/")
     )
     pages = {
         "projects": template("projects"),
@@ -116,12 +144,18 @@ def render():
         "about": template("about", bio=radio.paragraphs(bio), short=escape(short), email=email),
     }
     images = {"instruments": {"url": "/images/stringController.jpg", "alt": "String-board controller"}}
-    if data["mixes"]:
-        featured = data["mixes"][0]["episode"]
-        images["music"] = next(e["image"] for e in catalog["episodes"] if e["slug"] == featured)
+    music_policy = ""
+    if featured:
+        images["music"] = featured["image"]
+        if radio.mixcloud_player(featured):
+            music_policy = radio.MIXCLOUD_POLICY
+        elif featured["audio_url"].startswith("https://"):
+            music_policy = " https:"
     for page, body in pages.items():
         current = {name + "_current": ' aria-current="page"' if name == page else "" for name in pages}
         html = template("layout", title=page.title() + " — zree", description=escape(DESCRIPTIONS[page]),
+                        media_policy=music_policy if page == "music" else "",
+                        portfolio_version=4 if page == "music" else 3,
                         page=page, sharing=sharing(f"/{page}/", images.get(page)), body=body.rstrip(), **current)
         yield ROOT / page / "index.html", STAMP + "\n".join(line.rstrip() for line in html.splitlines()) + "\n"
 

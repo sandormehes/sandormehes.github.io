@@ -129,6 +129,9 @@ def action(href, label):
     return f'<a class="text-action" href="{escape(href, quote=True)}">{escape(label)} <span aria-hidden="true">↗</span></a>'
 
 
+MIXCLOUD_POLICY = "; frame-src https://player-widget.mixcloud.com"
+
+
 def mixcloud_player(item):
     link = item["listen_url"]
     if item["audio_url"] or not re.fullmatch(r"https://www[.]mixcloud[.]com/[\w-]+/[\w-]+/", link):
@@ -144,7 +147,7 @@ def render(catalog, templates=TEMPLATES):
 
     def document(title, description, body, route, artwork, embedded=False):
         page = template("layout.html", title=escape(title), description=escape(description, quote=True),
-                        frame_policy="; frame-src https://player-widget.mixcloud.com" if embedded else "",
+                        frame_policy=MIXCLOUD_POLICY if embedded else "",
                         body=body, sharing=sharing(route, artwork))
         return STAMP + "\n".join(line.rstrip() for line in page.splitlines()) + "\n"
 
@@ -184,7 +187,7 @@ def render(catalog, templates=TEMPLATES):
             metadata.append(f'<div><dt>Duration</dt><dd>{duration(item["duration_seconds"])}</dd></div>')
         metadata = '<dl class="episode-meta">' + "".join(metadata) + '</dl>'
         embed = mixcloud_player(item)
-        player = embed
+        player = embed + action(item["listen_url"], "Open on Mixcloud") if embed else ""
         if not embed:
             player = ''
             if item["audio_url"]:
