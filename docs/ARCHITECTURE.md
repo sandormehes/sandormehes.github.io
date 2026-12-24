@@ -104,7 +104,7 @@ event flyer. Set times describe the advertised programme, not an actual event lo
 Unapproved artwork, internal production details and attendance figures remain
 outside the public page.
 
-The homepage links directly to the Mixcloud recording. Contact uses the address
+The homepage links to the featured radio episode. Music excludes radio broadcasts. Contact uses the address
 already published on the historical site.
 
 ## Verification

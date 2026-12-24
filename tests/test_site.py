@@ -43,8 +43,10 @@ class SiteTests(unittest.TestCase):
                     self.assertNotIn(tag, ("base", "form", "object", "embed", "style"))
                     self.assertFalse(any(k.startswith("on") or k == "style" for k in attrs))
                     if tag == "iframe":
-                        self.assertEqual(path.parts[0], "radio")
-                        self.assertEqual(len(path.parts), 3)
+                        self.assertTrue(path == Path("music/index.html") or
+                                        (path.parts[0] == "radio" and len(path.parts) == 3))
+                        self.assertNotIn("autoplay", attrs["src"].lower())
+                        self.assertNotIn("allow", attrs)
                         self.assertEqual(policy["frame-src"], ["https://player-widget.mixcloud.com"])
                         self.assertTrue(attrs["src"].startswith("https://player-widget.mixcloud.com/?mini=1&feed="))
                         self.assertTrue(attrs["title"])

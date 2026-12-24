@@ -8,7 +8,7 @@ JavaScript. Direct links work without JavaScript.
 | Section | Route | Purpose |
 | --- | --- | --- |
 | Home | `/` | Introduction, selected work, chronological current activities |
-| Music | `/music/` | Selected mixes and performances, with releases when supplied |
+| Music | `/music/` | Standalone mixes and performances, with releases when supplied |
 | Radio | `/radio/` | Implemented Low End Depression episode archive |
 | Episode | `/radio/<episode-slug>/` | Implemented recording state, artwork, verified metadata, tracklist |
 | Instruments | `/instruments/` | Playable comparisons and links to instrument documentation |

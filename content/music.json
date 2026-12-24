@@ -1,10 +1,6 @@
 {
-  "mixes": [
-    {
-      "episode": "test-tone",
-      "note": "Mosca opens with Touchie Riddim Pt1. Dancehall gives way to fractured club rhythms, with Mumdance & Logos and Pessimist in the closing stretch."
-    }
-  ],
+  "featured_episode": "test-tone",
+  "mixes": [],
   "productions": [],
   "performances": [
     {
