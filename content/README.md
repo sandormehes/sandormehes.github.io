@@ -64,12 +64,12 @@ with a source comment. Edit the catalog or templates, rather than generated HTML
 
 ## Music and artist pages
 
-Edit `music.json` for selections. A mix references a radio episode by slug
-and adds a listening note. Set `featured_episode` to a selected mix's slug to
-link Listen on the homepage to its episode and put it first on Music. That mix
-also supplies the Music sharing image. Use a Mixcloud show URL or a direct
-audio URL for inline playback. Omit the field to feature the first selection.
-With no mixes, the homepage links to the radio archive.
+In `music.json`, `featured_episode` controls only the homepage Listen link.
+Use a playable episode slug from `radio.json` or omit it to link to the archive.
+
+Keep radio broadcasts in Radio. The Music page lists standalone mixes only.
+Each entry in `mixes` needs a title and a listen_url, with an optional note.
+Mixcloud show links get an inline player. Leave the list empty to hide the section.
 
 Performances use title, date, venue, role and URL.
 Productions use title, date, URL and an optional role. Use confirmed releases

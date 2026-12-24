@@ -58,10 +58,9 @@ class PortfolioTests(unittest.TestCase):
                     for page in pages}
         self.assertEqual(set(links), expected)
 
-    def test_featured_recording_drives_both_pages(self):
-        data = {"mixes": [{"episode": slug, "note": ""} for slug in ("one", "two")],
-                "featured_episode": "two", "performances": [], "productions": []}
-        episodes = [{"slug": slug, "title": slug, "date": None, "image": None, "audio_url": "",
+    def test_homepage_feature_is_independent_of_music(self):
+        data = {"mixes": [], "featured_episode": "two", "performances": [], "productions": []}
+        episodes = [{"slug": slug, "date": None, "audio_url": "",
                      "listen_url": f"https://www.mixcloud.com/artist/{slug}/"} for slug in ("one", "two")]
         original = portfolio.Path.read_text
 
@@ -73,29 +72,28 @@ class PortfolioTests(unittest.TestCase):
             pages = dict(portfolio.render())
             self.assertIn('href="/radio/two/">Listen', pages[portfolio.ROOT / "index.html"])
             music = pages[portfolio.ROOT / "music/index.html"]
-            self.assertLess(music.index("<h3>two"), music.index("<h3>one"))
-            self.assertEqual(music.count("<iframe"), 1)
-            self.assertIn("feed=%2Fartist%2Ftwo%2F", music)
-            self.assertLess(music.index("Episode and tracklist"), music.index("Open on Mixcloud"))
-            self.assertNotIn("autoplay", music.lower())
-            episodes[1]["audio_url"] = "/recording.wav"
+            for marker in ('id="mixes"', 'frame-src', 'mixcloud', '/radio/two/'):
+                self.assertNotIn(marker, music)
+            data["mixes"] = [{"title": "Standalone", "listen_url": "https://www.mixcloud.com/artist/set/"}]
             music = dict(portfolio.render())[portfolio.ROOT / "music/index.html"]
-            self.assertIn('<audio controls preload="none"', music)
-            self.assertNotIn("frame-src", music)
-            self.assertNotIn("<iframe", music)
+            self.assertIn("feed=%2Fartist%2Fset%2F", music)
+            self.assertIn("frame-src", music)
+            self.assertNotIn("autoplay", music.lower())
+
+    def test_radio_mixes_are_rejected(self):
+        link = "https://www.mixcloud.com/artist/show/"
+        catalog = {"episodes": [{"listen_url": link, "audio_url": ""}]}
+        for mix in ({"episode": "show"}, {"title": "Show", "listen_url": link + "?ref=test"}):
+            with self.assertRaises(ValueError):
+                portfolio.standalone_mixes({"mixes": [mix]}, catalog)
 
     def test_feature_selection_validation(self):
-        data = {"mixes": [{"episode": "one"}], "featured_episode": "other"}
+        data = {"featured_episode": "one"}
         with self.assertRaises(ValueError):
             portfolio.featured_episode(data, {"episodes": []})
-        del data["featured_episode"]
         with self.assertRaises(ValueError):
             portfolio.featured_episode(data, {"episodes": [{"slug": "one", "audio_url": "", "listen_url": ""}]})
-        self.assertIsNone(portfolio.featured_episode({"mixes": []}, {"episodes": []}))
-
-    def test_missing_episode_is_rejected(self):
-        with self.assertRaises(ValueError):
-            portfolio.music_body({"mixes": [{"episode": "unknown"}]}, {"episodes": []})
+        self.assertIsNone(portfolio.featured_episode({}, {"episodes": []}))
 
     def test_releases_are_optional_and_escaped(self):
         data = {"mixes": [], "performances": [], "productions": []}
