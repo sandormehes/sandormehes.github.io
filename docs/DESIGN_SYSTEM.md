@@ -68,7 +68,7 @@ first, then intermediate widths and 200% zoom.
 Use the shared `page-heading` and `editorial-section` grid for artist subpages.
 Place the title and section labels on the left and the introduction and content
 on the right. Optional decorative canvases span both columns below the introduction.
-Music has a title only. About uses the same grid without a canvas. Detail pages share a back link and
+About uses the same grid without a canvas. Detail pages share a back link and
 `detail-heading`. Keep square episode covers in the content grid alongside
 playback details. On narrow screens the player or listening link precedes the cover.
 The homepage keeps its asymmetric hero and the historical pages keep their layout.

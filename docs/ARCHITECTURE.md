@@ -68,13 +68,13 @@ and has no deployment step.
 
 ## Artwork
 
-The static site loads `assets/js/plate.js` on the homepage, Instruments,
+The static site loads `assets/js/plate.js` on the homepage, Music, Instruments,
 Projects, Dead Reference and the radio archive. Only the homepage animates.
 Its motion toggle, reduced-motion preference and document and viewport visibility
 control the animation loop. The other pages render a still pose on resize.
 Without canvas or JavaScript the homepage keeps Fields of Feedback. When
 scripting is enabled, section headers reserve the artwork row before the canvas
-arrives, even if rendering fails. Music, About and radio episodes keep their own
+arrives, even if rendering fails. About and radio episodes keep their own
 layouts and do not request the renderer.
 
 The default preview uses the same files as a static host. Explicit private

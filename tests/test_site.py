@@ -105,7 +105,7 @@ class SiteTests(unittest.TestCase):
                     self.assertTrue((ROOT / unquote(image.path).lstrip("/")).is_file())
 
     def test_plate_is_loaded_once_only_on_approved_pages(self):
-        expected = {"index.html", "instruments/index.html", "projects/index.html",
+        expected = {"index.html", "music/index.html", "instruments/index.html", "projects/index.html",
                     "projects/dead-reference/index.html", "radio/index.html"}
         found = set()
         for path, tags in self.pages.items():
@@ -129,7 +129,7 @@ class SiteTests(unittest.TestCase):
                 detail = len(path.parts) > 2
                 self.assertEqual("detail-heading" in headings[0]["class"].split(), detail)
                 self.assertEqual("data-artwork-slot" in headings[0],
-                                 path.parts[0] not in {"about", "music"} and not (detail and path.parts[0] == "radio"))
+                                 path.parts[0] != "about" and not (detail and path.parts[0] == "radio"))
 
     def test_archive_media(self):
         clips = []

@@ -78,7 +78,7 @@ def preview_handler(directory: Path, private_artwork: Path | None):
                 content = private_artwork.read_bytes()
                 content_type = "text/javascript; charset=utf-8"
             elif module_available and (
-                path in ("/", "/index.html",
+                path in ("/", "/index.html", "/music/", "/music/index.html",
                          "/instruments/", "/instruments/index.html", "/projects/", "/projects/index.html",
                          "/projects/dead-reference/", "/projects/dead-reference/index.html") or
                 path.startswith("/radio/") and (path.endswith("/") or path.endswith("/index.html"))

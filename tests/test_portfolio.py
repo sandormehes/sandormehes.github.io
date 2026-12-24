@@ -110,7 +110,7 @@ class PortfolioTests(unittest.TestCase):
             with self.subTest(page=path):
                 self.assertNotIn("/__private__/", html)
                 self.assertEqual("data-artwork-slot" in html,
-                                 path.parent.name in {"instruments", "projects"})
+                                 path.parent.name in {"music", "instruments", "projects"})
 
     def test_booking_address_matches_press_copy(self):
         press = (portfolio.ROOT / "content/press.txt").read_text(encoding="utf-8")
